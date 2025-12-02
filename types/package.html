@@ -1,0 +1,7754 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Static documentation site for Puppet 3.8 reference manual">
+      
+      
+      
+      
+        <link rel="prev" href="notify.html">
+      
+      
+        <link rel="next" href="resources.html">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Resource Type: package - Puppet 3.8 Reference Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#package" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="Puppet 3.8 Reference Manual" class="md-header__button md-logo" aria-label="Puppet 3.8 Reference Manual" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Puppet 3.8 Reference Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Resource Type: package
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Puppet 3.8 Reference Manual" class="md-nav__button md-logo" aria-label="Puppet 3.8 Reference Manual" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Puppet 3.8 Reference Manual
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Getting Started
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Getting Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pre_install.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../post_install.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Post-install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system_requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    System Requirements
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from_source.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From Source
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrading.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Upgrading Puppet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Overview
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Architecture
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_visual_index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Visual Index to the Puppet Language
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Services
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Services
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services_agent_unix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Agent (Unix)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services_agent_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Agent (Windows)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services_apply.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Apply
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services_commands.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Commands (Unix)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services_commands_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Commands (Windows)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services_master_rack.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Master (Rack)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services_master_webrick.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Master (WEBrick)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reference
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release_notes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Release Notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../type.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resource Type Reference
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metaparameter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Metaparameters
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indirection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Indirection
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../report.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Report
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../format_report.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Report Format
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Language
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Language
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_summary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Summary
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_classes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Classes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_collectors.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Collectors
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_comments.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Comments
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_conditional.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conditional
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_containment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Containment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_datatypes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data types
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_defaults.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Defaults
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_defined_types.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Defined Types
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_exported.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Exported
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_expressions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Expressions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_facts_and_builtin_vars.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Facts & Built-in Vars
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_functions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Functions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_import.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_namespaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Namespaces
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_node_definitions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Node Definitions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_relationships.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Relationships
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_reserved.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reserved
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_resources.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_run_stages.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Run Stages
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_scope.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Scope
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_tags.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tags
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_variables.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Variables
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_virtual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Virtual Resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lang_windows_file_paths.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Windows File Paths
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Future Language
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Future Language
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_summary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_classes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Classes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_collectors.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Collectors
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_comments.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Comments
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_conditional.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conditional
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_containment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Containment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Overview)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_abstract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Abstract)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_array.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Array)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_boolean.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Boolean)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_default.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Default)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_hash.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Hash)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_number.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Number)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_regexp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Regexp)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_resource_reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Resource Reference)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_resource_type.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Resource Type)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_string.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (String)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_type.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Type)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_data_undef.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Undef)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_defaults.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Defaults
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_defined_types.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Defined Types
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_exported.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Exported
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_expressions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Expressions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_facts_and_builtin_vars.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Facts & Built-in Vars
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_functions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Functions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_iteration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Iteration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Lambdas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_namespaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Namespaces
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_node_definitions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Node Definitions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_relationships.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Relationships
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_reserved.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reserved
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_resources.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_resources_advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resources (Advanced)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_run_stages.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Run Stages
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_scope.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Scope
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_summary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_tags.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tags
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_variables.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Variables
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_virtual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Virtual Resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_visual_index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Visual Index
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_lang_windows_file_paths.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Windows File Paths
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Configuration
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Configuration
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_important_settings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Important Settings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_print.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Checking Values
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_set.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Editing Settings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_ssl_external_ca.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    External CA Support
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_file_auth.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: auth.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_file_autosign.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: autosign.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_file_csr_attributes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: csr_attributes.yaml
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_file_device.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: device.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_file_environment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: environment.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_file_fileserver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: fileserver.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_file_hiera.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: hiera.yaml
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_file_main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: puppet.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_file_puppetdb.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: puppetdb.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_file_routes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: routes.yaml
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config_file_tagmail.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: tagmail.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssl_attributes_extensions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SSL Attributes & Extensions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssl_autosign.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SSL Autosign
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssl_regenerate_certificates.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SSL Regenerate Certificates
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Environments
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Environments
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environments.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environments_assigning.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Assigning
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environments_classic.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Classic
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environments_configuring.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Configuring
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environments_creating.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Creating
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environments_https.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    HTTPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environments_limitations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Limitations
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environments_suggestions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Suggestions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Installation
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            Installation
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install_el.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    EL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install_fedora.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fedora
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install_debian_ubuntu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Debian/Ubuntu
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install_gem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Gem
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install_osx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    macOS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install_tarball.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tarball
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Windows
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../puppet_repositories.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Puppet Repositories
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Modules
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Modules
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules_fundamentals.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fundamentals
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules_documentation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Documentation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules_installing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installing
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules_publishing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Publishing
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins_in_modules.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Plugins in Modules
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Resources (Windows)
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            Resources (Windows)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources_exec_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Exec
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources_file_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources_package_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Package
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources_scheduled_task_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Scheduled Task
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources_user_group_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    User & Group
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources_windows_optional.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Windows Optional
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Deprecated
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            Deprecated
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated_api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    API
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated_command.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Command
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated_language.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Language
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated_misc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Misc
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated_resource.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resource
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated_settings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Settings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated_summary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Summary
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated_windows_api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Windows API
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Experiments
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            Experiments
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experiments_overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experiments_cfacter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CFacter
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experiments_future.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Future Parser
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experiments_msgpack.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Msgpack
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Other
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            Other
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../complete_resource_example.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Complete Resource Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../file_serving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File Serving
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../function.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Function Reference
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../functions_legacy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Functions (Legacy)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indirection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Indirection
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language_history.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Language History
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passenger.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Passenger
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem_agent_master_comm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Subsystem: Agent/Master Communication
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem_catalog_compilation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Subsystem: Catalog Compilation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tests_smoke.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tests: Smoke
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Types
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            Types
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Index
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="augeas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    augeas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="computer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    computer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cron.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    cron
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="exec.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    exec
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="file.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    file
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="filebucket.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    filebucket
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="group.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    group
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="host.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    host
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="interface.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    interface
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="k5login.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    k5login
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="macauthorization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    macauthorization
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mailalias.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    mailalias
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="maillist.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    maillist
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mcx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    mcx
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mount.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    mount
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_command.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_command
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_contact.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_contact
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_contactgroup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_contactgroup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_host.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_host
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_hostdependency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_hostdependency
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_hostescalation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_hostescalation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_hostextinfo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_hostextinfo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_hostgroup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_hostgroup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_service.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_service
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_servicedependency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_servicedependency
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_serviceescalation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_serviceescalation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_serviceextinfo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_serviceextinfo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_servicegroup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_servicegroup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nagios_timeperiod.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_timeperiod
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="notify.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    notify
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    package
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="package.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    package
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#package" class="md-nav__link">
+    <span class="md-ellipsis">
+      package
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="resources.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="router.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    router
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="schedule.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    schedule
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scheduled_task.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    scheduled_task
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="selboolean.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    selboolean
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="selmodule.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    selmodule
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="service.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    service
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ssh_authorized_key.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ssh_authorized_key
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sshkey.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    sshkey
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="stage.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    stage
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tidy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    tidy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="user.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    user
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    vlan
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="yumrepo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    yumrepo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="zfs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    zfs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="zone.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    zone
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="zpool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    zpool
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Man Pages
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            Man Pages
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Index
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/agent.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    agent
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/apply.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    apply
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/ca.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ca
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/catalog.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    catalog
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/cert.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    cert
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/certificate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    certificate
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/certificate_request.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    certificate_request
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/certificate_revocation_list.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    certificate_revocation_list
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/config.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    config
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/describe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    describe
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/device.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    device
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/doc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    doc
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/epp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    epp
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/facts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    facts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/file.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    file
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/filebucket.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    filebucket
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/help.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    help
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/inspect.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    inspect
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/instrumentation_data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    instrumentation_data
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/instrumentation_listener.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    instrumentation_listener
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/instrumentation_probe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    instrumentation_probe
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/key.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    key
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/kick.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    kick
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/lookup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    lookup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/man.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    man
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/master.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    master
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/module.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    module
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/node.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    node
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/parser.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    parser
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/plugin.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    plugin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/queue.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    queue
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/report.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    report
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/resource.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    resource
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/resource_type.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    resource_type
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/secret_agent.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    secret_agent
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../man/status.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    status
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#package" class="md-nav__link">
+    <span class="md-ellipsis">
+      package
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>package</h1>
+
+<blockquote>
+<p><strong>NOTE:</strong> This page was generated from the Puppet source code on 2016-01-15 16:31:56 +0100</p>
+</blockquote>
+<h2 id="package">package<a class="headerlink" href="#package" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#package-attributes">Attributes</a></li>
+<li><a href="#package-providers">Providers</a></li>
+<li><a href="#package-provider-features">Provider Features</a></li>
+</ul>
+<h3 id="package-description">Description</h3>
+
+<p>Manage packages.  There is a basic dichotomy in package
+support right now:  Some package types (e.g., yum and apt) can
+retrieve their own package files, while others (e.g., rpm and sun)
+cannot.  For those package formats that cannot retrieve their own files,
+you can use the <code>source</code> parameter to point to the correct file.</p>
+<p>Puppet will automatically guess the packaging format that you are
+using based on the platform you are on, but you can override it
+using the <code>provider</code> parameter; each provider defines what it
+requires in order to function, and you must meet those requirements
+to use a given provider.</p>
+<p><strong>Autorequires:</strong> If Puppet is managing the files specified as a
+package&rsquo;s <code>adminfile</code>, <code>responsefile</code>, or <code>source</code>, the package
+resource will autorequire those files.</p>
+<h3 id="package-attributes">Attributes</h3>
+
+<pre><code>package { 'resource title':
+  <a href="#package-attribute-name">name</a>              =&gt; <em># <strong>(namevar)</strong> The package name.  This is the name that the...</em>
+  <a href="#package-attribute-ensure">ensure</a>            =&gt; <em># What state the package should be in. On...</em>
+  <a href="#package-attribute-adminfile">adminfile</a>         =&gt; <em># A file containing package defaults for...</em>
+  <a href="#package-attribute-allow_virtual">allow_virtual</a>     =&gt; <em># Specifies if virtual package names are allowed...</em>
+  <a href="#package-attribute-allowcdrom">allowcdrom</a>        =&gt; <em># Tells apt to allow cdrom sources in the...</em>
+  <a href="#package-attribute-category">category</a>          =&gt; <em># A read-only parameter set by the...</em>
+  <a href="#package-attribute-configfiles">configfiles</a>       =&gt; <em># Whether configfiles should be kept or replaced.  </em>
+  <a href="#package-attribute-description">description</a>       =&gt; <em># A read-only parameter set by the...</em>
+  <a href="#package-attribute-flavor">flavor</a>            =&gt; <em># OpenBSD supports 'flavors', which are further...</em>
+  <a href="#package-attribute-install_options">install_options</a>   =&gt; <em># An array of additional options to pass when...</em>
+  <a href="#package-attribute-instance">instance</a>          =&gt; <em># A read-only parameter set by the...</em>
+  <a href="#package-attribute-package_settings">package_settings</a>  =&gt; <em># Settings that can change the contents or...</em>
+  <a href="#package-attribute-platform">platform</a>          =&gt; <em># A read-only parameter set by the...</em>
+  <a href="#package-attribute-provider">provider</a>          =&gt; <em># The specific backend to use for this `package...</em>
+  <a href="#package-attribute-responsefile">responsefile</a>      =&gt; <em># A file containing any necessary answers to...</em>
+  <a href="#package-attribute-root">root</a>              =&gt; <em># A read-only parameter set by the...</em>
+  <a href="#package-attribute-source">source</a>            =&gt; <em># Where to find the package file. This is only...</em>
+  <a href="#package-attribute-status">status</a>            =&gt; <em># A read-only parameter set by the...</em>
+  <a href="#package-attribute-uninstall_options">uninstall_options</a> =&gt; <em># An array of additional options to pass when...</em>
+  <a href="#package-attribute-vendor">vendor</a>            =&gt; <em># A read-only parameter set by the...</em>
+  # ...plus any applicable <a href="./metaparameter.html">metaparameters</a>.
+}</code></pre>
+
+<h4 id="package-attribute-name">name</h4>
+
+<p><em>(<strong>Namevar:</strong> If omitted, this attribute&rsquo;s value defaults to the resource&rsquo;s title.)</em></p>
+<p>The package name.  This is the name that the packaging
+system uses internally, which is sometimes (especially on Solaris)
+a name that is basically useless to humans.  If you want to
+abstract package installation, then you can use aliases to provide
+a common name to packages:</p>
+<pre><code># In the 'openssl' class
+$ssl = $operatingsystem ? {
+  solaris =&gt; SMCossl,
+  default =&gt; openssl
+}
+
+# It is not an error to set an alias to the same value as the
+# object name.
+package { $ssl:
+  ensure =&gt; installed,
+  alias  =&gt; openssl
+}
+
+. etc. .
+
+$ssh = $operatingsystem ? {
+  solaris =&gt; SMCossh,
+  default =&gt; openssh
+}
+
+# Use the alias to specify a dependency, rather than
+# having another selector to figure it out again.
+package { $ssh:
+  ensure  =&gt; installed,
+  alias   =&gt; openssh,
+  require =&gt; Package[openssl]
+}
+</code></pre>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-ensure">ensure</h4>
+
+<p><em>(<strong>Property:</strong> This attribute represents concrete state on the target system.)</em></p>
+<p>What state the package should be in. On packaging systems that can
+retrieve new packages on their own, you can choose which package to
+retrieve by specifying a version number or <code>latest</code> as the ensure
+value. On packaging systems that manage configuration files separately
+from &ldquo;normal&rdquo; system files, you can uninstall config files by
+specifying <code>purged</code> as the ensure value. This defaults to <code>installed</code>.</p>
+<p>Valid values are <code>present</code> (also called <code>installed</code>), <code>absent</code>, <code>purged</code>, <code>held</code>, <code>latest</code>. Values can match <code>/./</code>.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-adminfile">adminfile</h4>
+
+<p>A file containing package defaults for installing packages.</p>
+<p>This attribute is only used on Solaris. Its value should be a path to a
+local file stored on the target system. Solaris&rsquo;s package tools expect
+either an absolute file path or a relative path to a file in
+<code>/var/sadm/install/admin</code>.</p>
+<p>The value of <code>adminfile</code> will be passed directly to the <code>pkgadd</code> or
+<code>pkgrm</code> command with the <code>-a &lt;ADMINFILE&gt;</code> option.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-allow_virtual">allow_virtual</h4>
+
+<p>Specifies if virtual package names are allowed for install and uninstall.</p>
+<p>Valid values are <code>true</code>, <code>false</code>, <code>yes</code>, <code>no</code>.</p>
+<p>Requires features virtual_packages.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-allowcdrom">allowcdrom</h4>
+
+<p>Tells apt to allow cdrom sources in the sources.list file.
+Normally apt will bail if you try this.</p>
+<p>Valid values are <code>true</code>, <code>false</code>.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-category">category</h4>
+
+<p>A read-only parameter set by the package.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-configfiles">configfiles</h4>
+
+<p>Whether configfiles should be kept or replaced.  Most packages
+types do not support this parameter. Defaults to <code>keep</code>.</p>
+<p>Valid values are <code>keep</code>, <code>replace</code>.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-description">description</h4>
+
+<p>A read-only parameter set by the package.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-flavor">flavor</h4>
+
+<p>OpenBSD supports &lsquo;flavors&rsquo;, which are further specifications for
+which type of package you want.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-install_options">install_options</h4>
+
+<p>An array of additional options to pass when installing a package. These
+options are package-specific, and should be documented by the software
+vendor.  One commonly implemented option is <code>INSTALLDIR</code>:</p>
+<pre><code>package { 'mysql':
+  ensure          =&gt; installed,
+  source          =&gt; 'N:/packages/mysql-5.5.16-winx64.msi',
+  install_options =&gt; [ '/S', { 'INSTALLDIR' =&gt; 'C:\mysql-5.5' } ],
+}
+</code></pre>
+<p>Each option in the array can either be a string or a hash, where each
+key and value pair are interpreted in a provider specific way.  Each
+option will automatically be quoted when passed to the install command.</p>
+<p>On Windows, this is the <strong>only</strong> place in Puppet where backslash
+separators should be used.  Note that backslashes in double-quoted
+strings <em>must</em> be double-escaped and backslashes in single-quoted
+strings <em>may</em> be double-escaped.</p>
+<p>Requires features install_options.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-instance">instance</h4>
+
+<p>A read-only parameter set by the package.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-package_settings">package_settings</h4>
+
+<p><em>(<strong>Property:</strong> This attribute represents concrete state on the target system.)</em></p>
+<p>Settings that can change the contents or configuration of a package.</p>
+<p>The formatting and effects of package_settings are provider-specific; any
+provider that implements them must explain how to use them in its
+documentation. (Our general expectation is that if a package is
+installed but its settings are out of sync, the provider should
+re-install that package with the desired settings.)</p>
+<p>An example of how package_settings could be used is FreeBSD&rsquo;s port build
+options &mdash; a future version of the provider could accept a hash of options,
+and would reinstall the port if the installed version lacked the correct
+settings.</p>
+<pre><code>package { 'www/apache22':
+  package_settings =&gt; { 'SUEXEC' =&gt; false }
+}
+</code></pre>
+<p>Again, check the documentation of your platform&rsquo;s package provider to see
+the actual usage.</p>
+<p>Requires features package_settings.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-platform">platform</h4>
+
+<p>A read-only parameter set by the package.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-provider">provider</h4>
+
+<p>The specific backend to use for this <code>package</code>
+resource. You will seldom need to specify this &mdash; Puppet will usually
+discover the appropriate provider for your platform.</p>
+<p>Available providers are:</p>
+<ul>
+<li><a href="#package-provider-aix"><code>aix</code></a></li>
+<li><a href="#package-provider-appdmg"><code>appdmg</code></a></li>
+<li><a href="#package-provider-apple"><code>apple</code></a></li>
+<li><a href="#package-provider-apt"><code>apt</code></a></li>
+<li><a href="#package-provider-aptitude"><code>aptitude</code></a></li>
+<li><a href="#package-provider-aptrpm"><code>aptrpm</code></a></li>
+<li><a href="#package-provider-blastwave"><code>blastwave</code></a></li>
+<li><a href="#package-provider-dpkg"><code>dpkg</code></a></li>
+<li><a href="#package-provider-fink"><code>fink</code></a></li>
+<li><a href="#package-provider-freebsd"><code>freebsd</code></a></li>
+<li><a href="#package-provider-gem"><code>gem</code></a></li>
+<li><a href="#package-provider-hpux"><code>hpux</code></a></li>
+<li><a href="#package-provider-macports"><code>macports</code></a></li>
+<li><a href="#package-provider-msi"><code>msi</code></a></li>
+<li><a href="#package-provider-nim"><code>nim</code></a></li>
+<li><a href="#package-provider-openbsd"><code>openbsd</code></a></li>
+<li><a href="#package-provider-opkg"><code>opkg</code></a></li>
+<li><a href="#package-provider-pacman"><code>pacman</code></a></li>
+<li><a href="#package-provider-pip"><code>pip</code></a></li>
+<li><a href="#package-provider-pkg"><code>pkg</code></a></li>
+<li><a href="#package-provider-pkgdmg"><code>pkgdmg</code></a></li>
+<li><a href="#package-provider-pkgin"><code>pkgin</code></a></li>
+<li><a href="#package-provider-pkgutil"><code>pkgutil</code></a></li>
+<li><a href="#package-provider-portage"><code>portage</code></a></li>
+<li><a href="#package-provider-ports"><code>ports</code></a></li>
+<li><a href="#package-provider-portupgrade"><code>portupgrade</code></a></li>
+<li><a href="#package-provider-rpm"><code>rpm</code></a></li>
+<li><a href="#package-provider-rug"><code>rug</code></a></li>
+<li><a href="#package-provider-sun"><code>sun</code></a></li>
+<li><a href="#package-provider-sunfreeware"><code>sunfreeware</code></a></li>
+<li><a href="#package-provider-up2date"><code>up2date</code></a></li>
+<li><a href="#package-provider-urpmi"><code>urpmi</code></a></li>
+<li><a href="#package-provider-windows"><code>windows</code></a></li>
+<li><a href="#package-provider-yum"><code>yum</code></a></li>
+<li><a href="#package-provider-zypper"><code>zypper</code></a></li>
+</ul>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-responsefile">responsefile</h4>
+
+<p>A file containing any necessary answers to questions asked by
+the package.  This is currently used on Solaris and Debian.  The
+value will be validated according to system rules, but it should
+generally be a fully qualified path.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-root">root</h4>
+
+<p>A read-only parameter set by the package.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-source">source</h4>
+
+<p>Where to find the package file. This is only used by providers that don&rsquo;t
+automatically download packages from a central repository. (For example:
+the <code>yum</code> and <code>apt</code> providers ignore this attribute, but the <code>rpm</code> and
+<code>dpkg</code> providers require it.)</p>
+<p>Different providers accept different values for <code>source</code>. Most providers
+accept paths to local files stored on the target system. Some providers
+may also accept URLs or network drive paths. Puppet will not
+automatically retrieve source files for you, and usually just passes the
+value of <code>source</code> to the package installation command.</p>
+<p>You can use a <code>file</code> resource if you need to manually copy package files
+to the target system.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-status">status</h4>
+
+<p>A read-only parameter set by the package.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-uninstall_options">uninstall_options</h4>
+
+<p>An array of additional options to pass when uninstalling a package. These
+options are package-specific, and should be documented by the software
+vendor.  For example:</p>
+<pre><code>package { 'VMware Tools':
+  ensure            =&gt; absent,
+  uninstall_options =&gt; [ { 'REMOVE' =&gt; 'Sync,VSS' } ],
+}
+</code></pre>
+<p>Each option in the array can either be a string or a hash, where each
+key and value pair are interpreted in a provider specific way.  Each
+option will automatically be quoted when passed to the uninstall
+command.</p>
+<p>On Windows, this is the <strong>only</strong> place in Puppet where backslash
+separators should be used.  Note that backslashes in double-quoted
+strings <em>must</em> be double-escaped and backslashes in single-quoted
+strings <em>may</em> be double-escaped.</p>
+<p>Requires features uninstall_options.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h4 id="package-attribute-vendor">vendor</h4>
+
+<p>A read-only parameter set by the package.</p>
+<p>(<a href="#package-attributes">↑ Back to package attributes</a>)</p>
+<h3 id="package-providers">Providers</h3>
+
+<h4 id="package-provider-aix">aix</h4>
+
+<p>Installation from an AIX software directory, using the AIX <code>installp</code>
+command.  The <code>source</code> parameter is required for this provider, and should
+be set to the absolute path (on the puppet agent machine) of a directory
+containing one or more BFF package files.</p>
+<p>The <code>installp</code> command will generate a table of contents file (named <code>.toc</code>)
+in this directory, and the <code>name</code> parameter (or resource title) that you
+specify for your <code>package</code> resource must match a package name that exists
+in the <code>.toc</code> file.</p>
+<p>Note that package downgrades are <em>not</em> supported; if your resource specifies
+a specific version number and there is already a newer version of the package
+installed on the machine, the resource will fail with an error message.</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/lslpp</code>, <code>/usr/sbin/installp</code>.</li>
+<li>Default for <code>operatingsystem</code> == <code>aix</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-appdmg">appdmg</h4>
+
+<p>Package management which copies application bundles to a target.</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/curl</code>, <code>/usr/bin/ditto</code>, <code>/usr/bin/hdiutil</code>.</li>
+<li>Supported features: <code>installable</code>.</li>
+</ul>
+<h4 id="package-provider-apple">apple</h4>
+
+<p>Package management based on OS X&rsquo;s builtin packaging system.  This is
+essentially the simplest and least functional package system in existence &ndash;
+it only supports installation; no deletion or upgrades.  The provider will
+automatically add the <code>.pkg</code> extension, so leave that off when specifying
+the package name.</p>
+<ul>
+<li>Required binaries: <code>/usr/sbin/installer</code>.</li>
+<li>Supported features: <code>installable</code>.</li>
+</ul>
+<h4 id="package-provider-apt">apt</h4>
+
+<p>Package management via <code>apt-get</code>.</p>
+<p>This provider supports the <code>install_options</code> attribute, which allows command-line flags to be passed to apt-get.
+These options should be specified as a string (e.g. &lsquo;&ndash;flag&rsquo;), a hash (e.g. {&lsquo;&ndash;flag&rsquo; =&gt; &lsquo;value&rsquo;}),
+or an array where each element is either a string or a hash.</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/apt-cache</code>, <code>/usr/bin/apt-get</code>, <code>/usr/bin/debconf-set-selections</code>.</li>
+<li>Default for <code>operatingsystem</code> == <code>debian, ubuntu</code>.</li>
+<li>Supported features: <code>holdable</code>, <code>install_options</code>, <code>installable</code>, <code>purgeable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-aptitude">aptitude</h4>
+
+<p>Package management via <code>aptitude</code>.</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/apt-cache</code>, <code>/usr/bin/aptitude</code>.</li>
+<li>Supported features: <code>holdable</code>, <code>installable</code>, <code>purgeable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-aptrpm">aptrpm</h4>
+
+<p>Package management via <code>apt-get</code> ported to <code>rpm</code>.</p>
+<ul>
+<li>Required binaries: <code>apt-cache</code>, <code>apt-get</code>, <code>rpm</code>.</li>
+<li>Supported features: <code>installable</code>, <code>purgeable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-blastwave">blastwave</h4>
+
+<p>Package management using Blastwave.org&rsquo;s <code>pkg-get</code> command on Solaris.</p>
+<ul>
+<li>Required binaries: <code>pkg-get</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>.</li>
+</ul>
+<h4 id="package-provider-dpkg">dpkg</h4>
+
+<p>Package management via <code>dpkg</code>.  Because this only uses <code>dpkg</code>
+and not <code>apt</code>, you must specify the source of any packages you want
+to manage.</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/dpkg-deb</code>, <code>/usr/bin/dpkg-query</code>, <code>/usr/bin/dpkg</code>.</li>
+<li>Supported features: <code>holdable</code>, <code>installable</code>, <code>purgeable</code>, <code>uninstallable</code>, <code>upgradeable</code>.</li>
+</ul>
+<h4 id="package-provider-fink">fink</h4>
+
+<p>Package management via <code>fink</code>.</p>
+<ul>
+<li>Required binaries: <code>/sw/bin/apt-cache</code>, <code>/sw/bin/apt-get</code>, <code>/sw/bin/dpkg-query</code>, <code>/sw/bin/fink</code>.</li>
+<li>Supported features: <code>holdable</code>, <code>installable</code>, <code>purgeable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-freebsd">freebsd</h4>
+
+<p>The specific form of package management on FreeBSD.  This is an
+extremely quirky packaging system, in that it freely mixes between
+ports and packages.  Apparently all of the tools are written in Ruby,
+so there are plans to rewrite this support to directly use those
+libraries.</p>
+<ul>
+<li>Required binaries: <code>/usr/sbin/pkg_add</code>, <code>/usr/sbin/pkg_delete</code>, <code>/usr/sbin/pkg_info</code>.</li>
+<li>Supported features: <code>installable</code>, <code>purgeable</code>, <code>uninstallable</code>, <code>upgradeable</code>.</li>
+</ul>
+<h4 id="package-provider-gem">gem</h4>
+
+<p>Ruby Gem support.  If a URL is passed via <code>source</code>, then that URL is used as the
+remote gem repository; if a source is present but is not a valid URL, it will be
+interpreted as the path to a local gem file.  If source is not present at all,
+the gem will be installed from the default gem repositories.</p>
+<p>This provider supports the <code>install_options</code> attribute, which allows command-line flags to be passed to the gem command.
+These options should be specified as a string (e.g. &lsquo;&ndash;flag&rsquo;), a hash (e.g. {&lsquo;&ndash;flag&rsquo; =&gt; &lsquo;value&rsquo;}),
+or an array where each element is either a string or a hash.</p>
+<ul>
+<li>Required binaries: <code>gem</code>.</li>
+<li>Supported features: <code>install_options</code>, <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-hpux">hpux</h4>
+
+<p>HP-UX&rsquo;s packaging system.</p>
+<ul>
+<li>Required binaries: <code>/usr/sbin/swinstall</code>, <code>/usr/sbin/swlist</code>, <code>/usr/sbin/swremove</code>.</li>
+<li>Default for <code>operatingsystem</code> == <code>hp-ux</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>.</li>
+</ul>
+<h4 id="package-provider-macports">macports</h4>
+
+<p>Package management using MacPorts on OS X.</p>
+<p>Supports MacPorts versions and revisions, but not variants.
+Variant preferences may be specified using
+<a href="http://guide.macports.org/chunked/internals.configuration-files.html#internals.configuration-files.variants-conf">the MacPorts variants.conf file</a>.</p>
+<p>When specifying a version in the Puppet DSL, only specify the version, not the revision.
+Revisions are only used internally for ensuring the latest version/revision of a port.</p>
+<ul>
+<li>Required binaries: <code>/opt/local/bin/port</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-msi">msi</h4>
+
+<p>Windows package management by installing and removing MSIs.</p>
+<p>The <code>msi</code> provider is deprecated. Use the <code>windows</code> provider instead.</p>
+<ul>
+<li>Supported features: <code>install_options</code>, <code>installable</code>, <code>uninstall_options</code>, <code>uninstallable</code>.</li>
+</ul>
+<h4 id="package-provider-nim">nim</h4>
+
+<p>Installation from an AIX NIM LPP source.  The <code>source</code> parameter is required
+for this provider, and should specify the name of a NIM <code>lpp_source</code> resource
+that is visible to the puppet agent machine.  This provider supports the
+management of both BFF/installp and RPM packages.</p>
+<p>Note that package downgrades are <em>not</em> supported; if your resource specifies
+a specific version number and there is already a newer version of the package
+installed on the machine, the resource will fail with an error message.</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/lslpp</code>, <code>/usr/sbin/nimclient</code>, <code>rpm</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-openbsd">openbsd</h4>
+
+<p>OpenBSD&rsquo;s form of <code>pkg_add</code> support.</p>
+<p>This provider supports the <code>install_options</code> and <code>uninstall_options</code>
+attributes, which allow command-line flags to be passed to pkg_add and pkg_delete.
+These options should be specified as a string (e.g. &lsquo;&ndash;flag&rsquo;), a hash (e.g. {&lsquo;&ndash;flag&rsquo; =&gt; &lsquo;value&rsquo;}),
+or an array where each element is either a string or a hash.</p>
+<ul>
+<li>Required binaries: <code>pkg_add</code>, <code>pkg_delete</code>, <code>pkg_info</code>.</li>
+<li>Default for <code>operatingsystem</code> == <code>openbsd</code>.</li>
+<li>Supported features: <code>install_options</code>, <code>installable</code>, <code>purgeable</code>, <code>uninstall_options</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-opkg">opkg</h4>
+
+<p>Opkg packaging support. Common on OpenWrt and OpenEmbedded platforms</p>
+<ul>
+<li>Required binaries: <code>opkg</code>.</li>
+<li>Default for <code>operatingsystem</code> == <code>openwrt</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>.</li>
+</ul>
+<h4 id="package-provider-pacman">pacman</h4>
+
+<p>Support for the Package Manager Utility (pacman) used in Archlinux.</p>
+<p>This provider supports the <code>install_options</code> attribute, which allows command-line flags to be passed to pacman.
+These options should be specified as a string (e.g. &lsquo;&ndash;flag&rsquo;), a hash (e.g. {&lsquo;&ndash;flag&rsquo; =&gt; &lsquo;value&rsquo;}),
+or an array where each element is either a string or a hash.</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/pacman</code>.</li>
+<li>Default for <code>operatingsystem</code> == <code>archlinux</code>.</li>
+<li>Supported features: <code>install_options</code>, <code>installable</code>, <code>uninstall_options</code>, <code>uninstallable</code>, <code>upgradeable</code>.</li>
+</ul>
+<h4 id="package-provider-pip">pip</h4>
+
+<p>Python packages via <code>pip</code>.</p>
+<ul>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-pkg">pkg</h4>
+
+<p>OpenSolaris image packaging system. See pkg(5) for more information</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/pkg</code>.</li>
+<li>Default for <code>kernelrelease</code> == <code>5.11</code> and <code>osfamily</code> == <code>solaris</code>.</li>
+<li>Supported features: <code>holdable</code>, <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-pkgdmg">pkgdmg</h4>
+
+<p>Package management based on Apple&rsquo;s Installer.app and DiskUtility.app.</p>
+<p>This provider works by checking the contents of a DMG image for Apple pkg or
+mpkg files. Any number of pkg or mpkg files may exist in the root directory
+of the DMG file system, and Puppet will install all of them. Subdirectories
+are not checked for packages.</p>
+<p>This provider can also accept plain .pkg (but not .mpkg) files in addition
+to .dmg files.</p>
+<p>Notes:</p>
+<ul>
+<li>The <code>source</code> attribute is mandatory. It must be either a local disk path
+  or an HTTP, HTTPS, or FTP URL to the package.</li>
+<li>The <code>name</code> of the resource must be the filename (without path) of the DMG file.</li>
+<li>When installing the packages from a DMG, this provider writes a file to
+  disk at <code>/var/db/.puppet_pkgdmg_installed_NAME</code>. If that file is present,
+  Puppet assumes all packages from that DMG are already installed.</li>
+<li>
+<p>This provider is not versionable and uses DMG filenames to determine
+  whether a package has been installed. Thus, to install new a version of a
+  package, you must create a new DMG with a different filename.</p>
+</li>
+<li>
+<p>Required binaries: <code>/usr/bin/curl</code>, <code>/usr/bin/hdiutil</code>, <code>/usr/sbin/installer</code>.</p>
+</li>
+<li>Default for <code>operatingsystem</code> == <code>darwin</code>.</li>
+<li>Supported features: <code>installable</code>.</li>
+</ul>
+<h4 id="package-provider-pkgin">pkgin</h4>
+
+<p>Package management using pkgin, a binary package manager for pkgsrc.</p>
+<ul>
+<li>Required binaries: <code>pkgin</code>.</li>
+<li>Default for <code>operatingsystem</code> == <code>dragonfly, smartos</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-pkgutil">pkgutil</h4>
+
+<p>Package management using Peter Bonivart&rsquo;s <code>pkgutil</code> command on Solaris.</p>
+<ul>
+<li>Required binaries: <code>pkgutil</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>.</li>
+</ul>
+<h4 id="package-provider-portage">portage</h4>
+
+<p>Provides packaging support for Gentoo&rsquo;s portage system.</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/eix-update</code>, <code>/usr/bin/eix</code>, <code>/usr/bin/emerge</code>.</li>
+<li>Default for <code>operatingsystem</code> == <code>gentoo</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-ports">ports</h4>
+
+<p>Support for FreeBSD&rsquo;s ports.  Note that this, too, mixes packages and ports.</p>
+<ul>
+<li>Required binaries: <code>/usr/local/sbin/pkg_deinstall</code>, <code>/usr/local/sbin/portupgrade</code>, <code>/usr/local/sbin/portversion</code>, <code>/usr/sbin/pkg_info</code>.</li>
+<li>Default for <code>operatingsystem</code> == <code>freebsd</code>.</li>
+<li>Supported features: <code>installable</code>, <code>purgeable</code>, <code>uninstallable</code>, <code>upgradeable</code>.</li>
+</ul>
+<h4 id="package-provider-portupgrade">portupgrade</h4>
+
+<p>Support for FreeBSD&rsquo;s ports using the portupgrade ports management software.
+Use the port&rsquo;s full origin as the resource name. eg (ports-mgmt/portupgrade)
+for the portupgrade port.</p>
+<ul>
+<li>Required binaries: <code>/usr/local/sbin/pkg_deinstall</code>, <code>/usr/local/sbin/portinstall</code>, <code>/usr/local/sbin/portupgrade</code>, <code>/usr/local/sbin/portversion</code>, <code>/usr/sbin/pkg_info</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>.</li>
+</ul>
+<h4 id="package-provider-rpm">rpm</h4>
+
+<p>RPM packaging support; should work anywhere with a working <code>rpm</code>
+binary.</p>
+<p>This provider supports the <code>install_options</code> and <code>uninstall_options</code>
+attributes, which allow command-line flags to be passed to rpm.
+These options should be specified as a string (e.g. &lsquo;&ndash;flag&rsquo;), a hash (e.g. {&lsquo;&ndash;flag&rsquo; =&gt; &lsquo;value&rsquo;}),
+or an array where each element is either a string or a hash.</p>
+<ul>
+<li>Required binaries: <code>rpm</code>.</li>
+<li>Supported features: <code>install_options</code>, <code>installable</code>, <code>uninstall_options</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>, <code>virtual_packages</code>.</li>
+</ul>
+<h4 id="package-provider-rug">rug</h4>
+
+<p>Support for suse <code>rug</code> package manager.</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/rug</code>, <code>rpm</code>.</li>
+<li>Default for <code>operatingsystem</code> == <code>suse, sles</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-sun">sun</h4>
+
+<p>Sun&rsquo;s packaging system.  Requires that you specify the source for
+the packages you&rsquo;re managing.</p>
+<p>This provider supports the <code>install_options</code> attribute, which allows command-line flags to be passed to pkgadd.
+These options should be specified as a string (e.g. &lsquo;&ndash;flag&rsquo;), a hash (e.g. {&lsquo;&ndash;flag&rsquo; =&gt; &lsquo;value&rsquo;}),
+or an array where each element is either a string or a hash.</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/pkginfo</code>, <code>/usr/sbin/pkgadd</code>, <code>/usr/sbin/pkgrm</code>.</li>
+<li>Default for <code>osfamily</code> == <code>solaris</code>.</li>
+<li>Supported features: <code>install_options</code>, <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>.</li>
+</ul>
+<h4 id="package-provider-sunfreeware">sunfreeware</h4>
+
+<p>Package management using sunfreeware.com&rsquo;s <code>pkg-get</code> command on Solaris.
+At this point, support is exactly the same as <code>blastwave</code> support and
+has not actually been tested.</p>
+<ul>
+<li>Required binaries: <code>pkg-get</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>.</li>
+</ul>
+<h4 id="package-provider-up2date">up2date</h4>
+
+<p>Support for Red Hat&rsquo;s proprietary <code>up2date</code> package update
+mechanism.</p>
+<ul>
+<li>Required binaries: <code>/usr/sbin/up2date-nox</code>.</li>
+<li>Default for <code>lsbdistrelease</code> == <code>2.1, 3, 4</code> and <code>osfamily</code> == <code>redhat</code>.</li>
+<li>Supported features: <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>.</li>
+</ul>
+<h4 id="package-provider-urpmi">urpmi</h4>
+
+<p>Support via <code>urpmi</code>.</p>
+<ul>
+<li>Required binaries: <code>rpm</code>, <code>urpme</code>, <code>urpmi</code>, <code>urpmq</code>.</li>
+<li>Default for <code>operatingsystem</code> == <code>mandriva, mandrake</code>.</li>
+<li>Supported features: <code>installable</code>, <code>purgeable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-windows">windows</h4>
+
+<p>Windows package management.</p>
+<p>This provider supports either MSI or self-extracting executable installers.</p>
+<p>This provider requires a <code>source</code> attribute when installing the package.
+It accepts paths to local files, mapped drives, or UNC paths.</p>
+<p>This provider supports the <code>install_options</code> and <code>uninstall_options</code>
+attributes, which allow command-line flags to be passed to the installer.
+These options should be specified as a string (e.g. &lsquo;&ndash;flag&rsquo;), a hash (e.g. {&lsquo;&ndash;flag&rsquo; =&gt; &lsquo;value&rsquo;}),
+or an array where each element is either a string or a hash.</p>
+<p>If the executable requires special arguments to perform a silent install or
+uninstall, then the appropriate arguments should be specified using the
+<code>install_options</code> or <code>uninstall_options</code> attributes, respectively.  Puppet
+will automatically quote any option that contains spaces.</p>
+<ul>
+<li>Default for <code>operatingsystem</code> == <code>windows</code>.</li>
+<li>Supported features: <code>install_options</code>, <code>installable</code>, <code>uninstall_options</code>, <code>uninstallable</code>, <code>versionable</code>.</li>
+</ul>
+<h4 id="package-provider-yum">yum</h4>
+
+<p>Support via <code>yum</code>.</p>
+<p>Using this provider&rsquo;s <code>uninstallable</code> feature will not remove dependent packages. To
+remove dependent packages with this provider use the <code>purgeable</code> feature, but note this
+feature is destructive and should be used with the utmost care.</p>
+<p>This provider supports the <code>install_options</code> attribute, which allows command-line flags to be passed to yum.
+These options should be specified as a string (e.g. &lsquo;&ndash;flag&rsquo;), a hash (e.g. {&lsquo;&ndash;flag&rsquo; =&gt; &lsquo;value&rsquo;}),
+or an array where each element is either a string or a hash.</p>
+<ul>
+<li>Required binaries: <code>python</code>, <code>rpm</code>, <code>yum</code>.</li>
+<li>Default for <code>osfamily</code> == <code>redhat</code>.</li>
+<li>Supported features: <code>install_options</code>, <code>installable</code>, <code>purgeable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>, <code>virtual_packages</code>.</li>
+</ul>
+<h4 id="package-provider-zypper">zypper</h4>
+
+<p>Support for SuSE <code>zypper</code> package manager. Found in SLES10sp2+ and SLES11.</p>
+<p>This provider supports the <code>install_options</code> attribute, which allows command-line flags to be passed to zypper.
+These options should be specified as a string (e.g. &lsquo;&ndash;flag&rsquo;), a hash (e.g. {&lsquo;&ndash;flag&rsquo; =&gt; &lsquo;value&rsquo;}),
+or an array where each element is either a string or a hash.</p>
+<ul>
+<li>Required binaries: <code>/usr/bin/zypper</code>.</li>
+<li>Supported features: <code>install_options</code>, <code>installable</code>, <code>uninstallable</code>, <code>upgradeable</code>, <code>versionable</code>, <code>virtual_packages</code>.</li>
+</ul>
+<h3 id="package-provider-features">Provider Features</h3>
+
+<p>Available features:</p>
+<ul>
+<li><code>holdable</code> &mdash; The provider is capable of placing packages on hold such that they are not automatically upgraded as a result of other package dependencies unless explicit action is taken by a user or another package. Held is considered a superset of installed.</li>
+<li><code>install_options</code> &mdash; The provider accepts options to be passed to the installer command.</li>
+<li><code>installable</code> &mdash; The provider can install packages.</li>
+<li><code>package_settings</code> &mdash; The provider accepts package_settings to be ensured for the given package. The meaning and format of these settings is provider-specific.</li>
+<li><code>purgeable</code> &mdash; The provider can purge packages.  This generally means that all traces of the package are removed, including existing configuration files.  This feature is thus destructive and should be used with the utmost care.</li>
+<li><code>uninstall_options</code> &mdash; The provider accepts options to be passed to the uninstaller command.</li>
+<li><code>uninstallable</code> &mdash; The provider can uninstall packages.</li>
+<li><code>upgradeable</code> &mdash; The provider can upgrade to the latest version of a package.  This feature is used by specifying <code>latest</code> as the desired value for the package.</li>
+<li><code>versionable</code> &mdash; The provider is capable of interrogating the package database for installed version(s), and can select which out of a set of available versions of a package to install if asked.</li>
+<li><code>virtual_packages</code> &mdash; The provider accepts virtual package names for install and uninstall.</li>
+</ul>
+<p>Provider support:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Provider</th>
+      <th>holdable</th>
+      <th>install options</th>
+      <th>installable</th>
+      <th>package settings</th>
+      <th>purgeable</th>
+      <th>uninstall options</th>
+      <th>uninstallable</th>
+      <th>upgradeable</th>
+      <th>versionable</th>
+      <th>virtual packages</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>aix</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>appdmg</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>apple</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>apt</td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>aptitude</td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>aptrpm</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>blastwave</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>dpkg</td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>fink</td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>freebsd</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>gem</td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>hpux</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>macports</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>msi</td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>nim</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>openbsd</td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>opkg</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>pacman</td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>pip</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>pkg</td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>pkgdmg</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>pkgin</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>pkgutil</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>portage</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>ports</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>portupgrade</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>rpm</td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+    </tr>
+    <tr>
+      <td>rug</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>sun</td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>sunfreeware</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>up2date</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>urpmi</td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>windows</td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>yum</td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+    </tr>
+    <tr>
+      <td>zypper</td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+      <td><em>X</em> </td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+<p><strong>NOTE:</strong> This page was generated from the Puppet source code on 2016-01-15 16:31:56 +0100</p>
+</blockquote>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

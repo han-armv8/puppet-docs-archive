@@ -1,0 +1,50 @@
+# Minimal Jekyll configuration for building only the Puppet 3.8 docs in this directory
+
+title: "Puppet 3.8 Documentation"
+description: "Static site build for Puppet 3.8 docs"
+# Set the URL and baseurl to match how you intend to host the site.
+# If serving at the root, leave baseurl empty ("").
+# If serving under /puppet/3.8, set baseurl to "/puppet/3.8".
+url: ""
+baseurl: "/puppet/3.8"
+
+# Use kramdown (default) for markdown processing
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Ensure .md and .markdown files are processed
+markdown_ext: "md,markdown"
+
+# Keep default layout for pages that don't specify one
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: default
+
+# Disable pretty permalinks to keep .md filenames matching links in the docs
+permalink: none
+
+# Limit processing strictly to this directory (Jekyll already does this by default)
+# but we can be explicit about common folders to include/exclude.
+include:
+  - _includes
+  - _layouts
+
+# Exclude any build-related or cache directories if they appear
+exclude:
+  - node_modules
+  - vendor
+  - tmp
+  - .git
+  - .github
+  - .cache
+
+# Safe mode avoids custom plugins; suitable for GitHub Pages-style builds
+safe: true
+
+# Use relative links if needed
+relative_permalinks: false

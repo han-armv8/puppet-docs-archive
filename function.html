@@ -1,0 +1,8665 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Static documentation site for Puppet 3.8 reference manual">
+      
+      
+      
+      
+        <link rel="prev" href="file_serving.html">
+      
+      
+        <link rel="next" href="functions_legacy.html">
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Function Reference - Puppet 3.8 Reference Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#alert" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Puppet 3.8 Reference Manual" class="md-header__button md-logo" aria-label="Puppet 3.8 Reference Manual" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Puppet 3.8 Reference Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Function Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Puppet 3.8 Reference Manual" class="md-nav__button md-logo" aria-label="Puppet 3.8 Reference Manual" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Puppet 3.8 Reference Manual
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Getting Started
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Getting Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="pre_install.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="post_install.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Post-install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="system_requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    System Requirements
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="from_source.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From Source
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="upgrading.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Upgrading Puppet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Overview
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Architecture
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_visual_index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Visual Index to the Puppet Language
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Services
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Services
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="services_agent_unix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Agent (Unix)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="services_agent_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Agent (Windows)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="services_apply.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Apply
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="services_commands.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Commands (Unix)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="services_commands_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Commands (Windows)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="services_master_rack.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Master (Rack)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="services_master_webrick.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Master (WEBrick)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reference
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="release_notes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Release Notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="type.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resource Type Reference
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="metaparameter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Metaparameters
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="indirection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Indirection
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="report.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Report
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="format_report.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Report Format
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Language
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Language
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_summary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Summary
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_classes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Classes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_collectors.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Collectors
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_comments.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Comments
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_conditional.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conditional
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_containment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Containment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_datatypes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data types
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_defaults.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Defaults
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_defined_types.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Defined Types
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_exported.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Exported
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_expressions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Expressions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_facts_and_builtin_vars.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Facts & Built-in Vars
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_functions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Functions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_import.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_namespaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Namespaces
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_node_definitions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Node Definitions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_relationships.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Relationships
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_reserved.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reserved
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_resources.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_run_stages.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Run Stages
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_scope.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Scope
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_tags.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tags
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_variables.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Variables
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_virtual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Virtual Resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lang_windows_file_paths.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Windows File Paths
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Future Language
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Future Language
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_summary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_classes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Classes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_collectors.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Collectors
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_comments.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Comments
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_conditional.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conditional
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_containment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Containment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Overview)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_abstract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Abstract)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_array.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Array)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_boolean.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Boolean)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_default.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Default)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_hash.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Hash)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_number.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Number)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_regexp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Regexp)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_resource_reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Resource Reference)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_resource_type.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Resource Type)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_string.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (String)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_type.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Type)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_data_undef.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data (Undef)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_defaults.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Defaults
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_defined_types.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Defined Types
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_exported.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Exported
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_expressions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Expressions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_facts_and_builtin_vars.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Facts & Built-in Vars
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_functions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Functions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_iteration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Iteration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Lambdas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_namespaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Namespaces
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_node_definitions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Node Definitions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_relationships.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Relationships
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_reserved.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reserved
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_resources.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_resources_advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resources (Advanced)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_run_stages.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Run Stages
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_scope.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Scope
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_summary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_tags.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tags
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_variables.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Variables
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_virtual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Virtual Resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_visual_index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Visual Index
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="future_lang_windows_file_paths.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Windows File Paths
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Configuration
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Configuration
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="configuration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_important_settings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Important Settings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_print.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Checking Values
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_set.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Editing Settings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_ssl_external_ca.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    External CA Support
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_file_auth.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: auth.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_file_autosign.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: autosign.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_file_csr_attributes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: csr_attributes.yaml
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_file_device.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: device.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_file_environment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: environment.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_file_fileserver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: fileserver.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_file_hiera.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: hiera.yaml
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_file_main.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: puppet.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_file_puppetdb.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: puppetdb.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_file_routes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: routes.yaml
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="config_file_tagmail.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File: tagmail.conf
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ssl_attributes_extensions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SSL Attributes & Extensions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ssl_autosign.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SSL Autosign
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ssl_regenerate_certificates.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SSL Regenerate Certificates
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Environments
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Environments
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="environments.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="environments_assigning.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Assigning
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="environments_classic.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Classic
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="environments_configuring.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Configuring
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="environments_creating.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Creating
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="environments_https.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    HTTPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="environments_limitations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Limitations
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="environments_suggestions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Suggestions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Installation
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            Installation
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="install_el.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    EL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="install_fedora.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fedora
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="install_debian_ubuntu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Debian/Ubuntu
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="install_gem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Gem
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="install_osx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    macOS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="install_tarball.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tarball
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="install_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Windows
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="puppet_repositories.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Puppet Repositories
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Modules
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Modules
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="modules_fundamentals.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fundamentals
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="modules_documentation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Documentation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="modules_installing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installing
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="modules_publishing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Publishing
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="plugins_in_modules.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Plugins in Modules
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Resources (Windows)
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            Resources (Windows)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="resources_exec_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Exec
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="resources_file_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="resources_package_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Package
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="resources_scheduled_task_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Scheduled Task
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="resources_user_group_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    User & Group
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="resources_windows_optional.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Windows Optional
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Deprecated
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            Deprecated
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deprecated_api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    API
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deprecated_command.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Command
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deprecated_language.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Language
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deprecated_misc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Misc
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deprecated_resource.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resource
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deprecated_settings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Settings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deprecated_summary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Summary
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deprecated_windows_api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Windows API
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Experiments
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            Experiments
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="experiments_overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="experiments_cfacter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CFacter
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="experiments_future.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Future Parser
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="experiments_msgpack.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Msgpack
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Other
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            Other
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="complete_resource_example.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Complete Resource Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="file_serving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    File Serving
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Function Reference
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="function.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Function Reference
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#alert" class="md-nav__link">
+    <span class="md-ellipsis">
+      alert
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assert_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      assert_type
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contain" class="md-nav__link">
+    <span class="md-ellipsis">
+      contain
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create_resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      create_resources
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#crit" class="md-nav__link">
+    <span class="md-ellipsis">
+      crit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#debug" class="md-nav__link">
+    <span class="md-ellipsis">
+      debug
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#defined" class="md-nav__link">
+    <span class="md-ellipsis">
+      defined
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#digest" class="md-nav__link">
+    <span class="md-ellipsis">
+      digest
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#each" class="md-nav__link">
+    <span class="md-ellipsis">
+      each
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emerg" class="md-nav__link">
+    <span class="md-ellipsis">
+      emerg
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#epp" class="md-nav__link">
+    <span class="md-ellipsis">
+      epp
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#err" class="md-nav__link">
+    <span class="md-ellipsis">
+      err
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extlookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      extlookup
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      fail
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file" class="md-nav__link">
+    <span class="md-ellipsis">
+      file
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      filter
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fqdn_rand" class="md-nav__link">
+    <span class="md-ellipsis">
+      fqdn_rand
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generate" class="md-nav__link">
+    <span class="md-ellipsis">
+      generate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hiera" class="md-nav__link">
+    <span class="md-ellipsis">
+      hiera
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hiera_array" class="md-nav__link">
+    <span class="md-ellipsis">
+      hiera_array
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hiera_hash" class="md-nav__link">
+    <span class="md-ellipsis">
+      hiera_hash
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hiera_include" class="md-nav__link">
+    <span class="md-ellipsis">
+      hiera_include
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#include" class="md-nav__link">
+    <span class="md-ellipsis">
+      include
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#info" class="md-nav__link">
+    <span class="md-ellipsis">
+      info
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inline_epp" class="md-nav__link">
+    <span class="md-ellipsis">
+      inline_epp
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inline_template" class="md-nav__link">
+    <span class="md-ellipsis">
+      inline_template
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      lookup
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#map" class="md-nav__link">
+    <span class="md-ellipsis">
+      map
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#match" class="md-nav__link">
+    <span class="md-ellipsis">
+      match
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#md5" class="md-nav__link">
+    <span class="md-ellipsis">
+      md5
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notice" class="md-nav__link">
+    <span class="md-ellipsis">
+      notice
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#realize" class="md-nav__link">
+    <span class="md-ellipsis">
+      realize
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      reduce
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regsubst" class="md-nav__link">
+    <span class="md-ellipsis">
+      regsubst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#require" class="md-nav__link">
+    <span class="md-ellipsis">
+      require
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scanf" class="md-nav__link">
+    <span class="md-ellipsis">
+      scanf
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search" class="md-nav__link">
+    <span class="md-ellipsis">
+      search
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      sha1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shellquote" class="md-nav__link">
+    <span class="md-ellipsis">
+      shellquote
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#slice" class="md-nav__link">
+    <span class="md-ellipsis">
+      slice
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#split" class="md-nav__link">
+    <span class="md-ellipsis">
+      split
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprintf" class="md-nav__link">
+    <span class="md-ellipsis">
+      sprintf
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      tag
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tagged" class="md-nav__link">
+    <span class="md-ellipsis">
+      tagged
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#template" class="md-nav__link">
+    <span class="md-ellipsis">
+      template
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versioncmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      versioncmp
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      warning
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#with" class="md-nav__link">
+    <span class="md-ellipsis">
+      with
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="functions_legacy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Functions (Legacy)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="indirection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Indirection
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="language_history.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Language History
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="passenger.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Passenger
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="subsystem_agent_master_comm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Subsystem: Agent/Master Communication
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="subsystem_catalog_compilation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Subsystem: Catalog Compilation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tests_smoke.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tests: Smoke
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Types
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            Types
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Index
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/augeas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    augeas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/computer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    computer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/cron.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    cron
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/exec.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    exec
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/file.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    file
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/filebucket.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    filebucket
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/group.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    group
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/host.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    host
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/interface.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    interface
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/k5login.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    k5login
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/macauthorization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    macauthorization
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/mailalias.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    mailalias
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/maillist.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    maillist
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/mcx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    mcx
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/mount.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    mount
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_command.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_command
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_contact.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_contact
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_contactgroup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_contactgroup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_host.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_host
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_hostdependency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_hostdependency
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_hostescalation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_hostescalation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_hostextinfo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_hostextinfo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_hostgroup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_hostgroup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_service.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_service
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_servicedependency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_servicedependency
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_serviceescalation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_serviceescalation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_serviceextinfo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_serviceextinfo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_servicegroup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_servicegroup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/nagios_timeperiod.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    nagios_timeperiod
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/notify.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    notify
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/package.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    package
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/resources.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/router.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    router
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/schedule.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    schedule
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/scheduled_task.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    scheduled_task
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/selboolean.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    selboolean
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/selmodule.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    selmodule
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/service.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    service
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/ssh_authorized_key.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ssh_authorized_key
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/sshkey.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    sshkey
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/stage.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    stage
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/tidy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    tidy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/user.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    user
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/vlan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    vlan
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/yumrepo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    yumrepo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/zfs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    zfs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/zone.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    zone
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="types/zpool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    zpool
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Man Pages
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            Man Pages
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Index
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/agent.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    agent
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/apply.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    apply
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/ca.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ca
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/catalog.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    catalog
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/cert.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    cert
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/certificate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    certificate
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/certificate_request.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    certificate_request
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/certificate_revocation_list.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    certificate_revocation_list
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/config.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    config
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/describe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    describe
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/device.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    device
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/doc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    doc
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/epp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    epp
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/facts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    facts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/file.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    file
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/filebucket.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    filebucket
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/help.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    help
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/inspect.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    inspect
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/instrumentation_data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    instrumentation_data
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/instrumentation_listener.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    instrumentation_listener
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/instrumentation_probe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    instrumentation_probe
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/key.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    key
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/kick.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    kick
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/lookup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    lookup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/man.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    man
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/master.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    master
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/module.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    module
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/node.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    node
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/parser.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    parser
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/plugin.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    plugin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/queue.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    queue
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/report.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    report
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/resource.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    resource
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/resource_type.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    resource_type
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/secret_agent.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    secret_agent
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="man/status.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    status
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#alert" class="md-nav__link">
+    <span class="md-ellipsis">
+      alert
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assert_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      assert_type
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contain" class="md-nav__link">
+    <span class="md-ellipsis">
+      contain
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create_resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      create_resources
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#crit" class="md-nav__link">
+    <span class="md-ellipsis">
+      crit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#debug" class="md-nav__link">
+    <span class="md-ellipsis">
+      debug
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#defined" class="md-nav__link">
+    <span class="md-ellipsis">
+      defined
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#digest" class="md-nav__link">
+    <span class="md-ellipsis">
+      digest
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#each" class="md-nav__link">
+    <span class="md-ellipsis">
+      each
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emerg" class="md-nav__link">
+    <span class="md-ellipsis">
+      emerg
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#epp" class="md-nav__link">
+    <span class="md-ellipsis">
+      epp
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#err" class="md-nav__link">
+    <span class="md-ellipsis">
+      err
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extlookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      extlookup
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      fail
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file" class="md-nav__link">
+    <span class="md-ellipsis">
+      file
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      filter
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fqdn_rand" class="md-nav__link">
+    <span class="md-ellipsis">
+      fqdn_rand
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generate" class="md-nav__link">
+    <span class="md-ellipsis">
+      generate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hiera" class="md-nav__link">
+    <span class="md-ellipsis">
+      hiera
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hiera_array" class="md-nav__link">
+    <span class="md-ellipsis">
+      hiera_array
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hiera_hash" class="md-nav__link">
+    <span class="md-ellipsis">
+      hiera_hash
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hiera_include" class="md-nav__link">
+    <span class="md-ellipsis">
+      hiera_include
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#include" class="md-nav__link">
+    <span class="md-ellipsis">
+      include
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#info" class="md-nav__link">
+    <span class="md-ellipsis">
+      info
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inline_epp" class="md-nav__link">
+    <span class="md-ellipsis">
+      inline_epp
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inline_template" class="md-nav__link">
+    <span class="md-ellipsis">
+      inline_template
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      lookup
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#map" class="md-nav__link">
+    <span class="md-ellipsis">
+      map
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#match" class="md-nav__link">
+    <span class="md-ellipsis">
+      match
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#md5" class="md-nav__link">
+    <span class="md-ellipsis">
+      md5
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notice" class="md-nav__link">
+    <span class="md-ellipsis">
+      notice
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#realize" class="md-nav__link">
+    <span class="md-ellipsis">
+      realize
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      reduce
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regsubst" class="md-nav__link">
+    <span class="md-ellipsis">
+      regsubst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#require" class="md-nav__link">
+    <span class="md-ellipsis">
+      require
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scanf" class="md-nav__link">
+    <span class="md-ellipsis">
+      scanf
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search" class="md-nav__link">
+    <span class="md-ellipsis">
+      search
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      sha1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shellquote" class="md-nav__link">
+    <span class="md-ellipsis">
+      shellquote
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#slice" class="md-nav__link">
+    <span class="md-ellipsis">
+      slice
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#split" class="md-nav__link">
+    <span class="md-ellipsis">
+      split
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sprintf" class="md-nav__link">
+    <span class="md-ellipsis">
+      sprintf
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      tag
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tagged" class="md-nav__link">
+    <span class="md-ellipsis">
+      tagged
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#template" class="md-nav__link">
+    <span class="md-ellipsis">
+      template
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versioncmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      versioncmp
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      warning
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#with" class="md-nav__link">
+    <span class="md-ellipsis">
+      with
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Function Reference</h1>
+
+<p><strong>This page is autogenerated; any changes will get overwritten</strong> <em>(last generated on 2016-01-15 16:31:42 +0100)</em></p>
+<p>There are two types of functions in Puppet: Statements and rvalues.
+Statements stand on their own and do not return arguments; they are used for
+performing stand-alone work like importing.  Rvalues return values and can
+only be used in a statement requiring a value, such as an assignment or a case
+statement.</p>
+<p>Functions execute on the Puppet master.  They do not execute on the Puppet agent.
+Hence they only have access to the commands and data available on the Puppet master
+host.</p>
+<p>Here are the functions available in Puppet:</p>
+<h2 id="alert">alert<a class="headerlink" href="#alert" title="Permanent link">&para;</a></h2>
+<p>Log a message on the server at level alert.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="assert_type">assert_type<a class="headerlink" href="#assert_type" title="Permanent link">&para;</a></h2>
+<p>Returns the given value if it is an instance of the given type, and raises an error otherwise.
+Optionally, if a block is given (accepting two parameters), it will be called instead of raising
+an error. This to enable giving the user richer feedback, or to supply a default value.</p>
+<p>Example: assert that <code>$b</code> is a non empty <code>String</code> and assign to <code>$a</code>:</p>
+<p>$a = assert_type(String[1], $b)</p>
+<p>Example using custom error message:</p>
+<p>$a = assert_type(String[1], $b) |$expected, $actual| {
+    fail(&lsquo;The name cannot be empty&rsquo;)
+  }</p>
+<p>Example, using a warning and a default:</p>
+<p>$a = assert_type(String[1], $b) |$expected, $actual| {
+    warning(&lsquo;Name is empty, using default&rsquo;)
+    &lsquo;anonymous&rsquo;
+  }</p>
+<p>See the documentation for &lsquo;The Puppet Type System&rsquo; for more information about types.
+- since Puppet 3.7
+- requires future parser/evaluator</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="contain">contain<a class="headerlink" href="#contain" title="Permanent link">&para;</a></h2>
+<p>Contain one or more classes inside the current class. If any of
+these classes are undeclared, they will be declared as if called with the
+<code>include</code> function. Accepts a class name, an array of class names, or a
+comma-separated list of class names.</p>
+<p>A contained class will not be applied before the containing class is
+begun, and will be finished before the containing class is finished.</p>
+<p>When the future parser is used, you must use the class&rsquo;s full name;
+relative names are no longer allowed. In addition to names in string form,
+you may also directly use Class and Resource Type values that are produced by
+the future parser&rsquo;s resource and relationship expressions.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="create_resources">create_resources<a class="headerlink" href="#create_resources" title="Permanent link">&para;</a></h2>
+<p>Converts a hash into a set of resources and adds them to the catalog.</p>
+<p>This function takes two mandatory arguments: a resource type, and a hash describing
+a set of resources. The hash should be in the form <code>{title =&gt; {parameters} }</code>:</p>
+<pre><code># A hash of user resources:
+$myusers = {
+  'nick' =&gt; { uid    =&gt; '1330',
+              gid    =&gt; allstaff,
+              groups =&gt; ['developers', 'operations', 'release'], },
+  'dan'  =&gt; { uid    =&gt; '1308',
+              gid    =&gt; allstaff,
+              groups =&gt; ['developers', 'prosvc', 'release'], },
+}
+
+create_resources(user, $myusers)
+</code></pre>
+<p>A third, optional parameter may be given, also as a hash:</p>
+<pre><code>$defaults = {
+  'ensure'   =&gt; present,
+  'provider' =&gt; 'ldap',
+}
+
+create_resources(user, $myusers, $defaults)
+</code></pre>
+<p>The values given on the third argument are added to the parameters of each resource
+present in the set given on the second argument. If a parameter is present on both
+the second and third arguments, the one on the second argument takes precedence.</p>
+<p>This function can be used to create defined resources and classes, as well
+as native resources.</p>
+<p>Virtual and Exported resources may be created by prefixing the type name
+with @ or @@ respectively.  For example, the $myusers hash may be exported
+in the following manner:</p>
+<pre><code>create_resources("@@user", $myusers)
+</code></pre>
+<p>The $myusers may be declared as virtual resources using:</p>
+<pre><code>create_resources("@user", $myusers)
+</code></pre>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="crit">crit<a class="headerlink" href="#crit" title="Permanent link">&para;</a></h2>
+<p>Log a message on the server at level crit.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="debug">debug<a class="headerlink" href="#debug" title="Permanent link">&para;</a></h2>
+<p>Log a message on the server at level debug.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="defined">defined<a class="headerlink" href="#defined" title="Permanent link">&para;</a></h2>
+<p>Determine whether
+ a given class or resource type is defined. This function can also determine whether a
+ specific resource has been declared, or whether a variable has been assigned a value
+ (including undef&hellip;as opposed to never having been assigned anything). Returns true
+ or false. Accepts class names, type names, resource references, and variable
+ reference strings of the form &lsquo;$name&rsquo;.  When more than one argument is
+ supplied, defined() returns true if any are defined.</p>
+<p>The <code>defined</code> function checks both native and defined types, including types
+ provided as plugins via modules. Types and classes are both checked using their names:</p>
+<pre><code> defined("file")
+ defined("customtype")
+ defined("foo")
+ defined("foo::bar")
+ defined('$name')
+</code></pre>
+<p>Resource declarations are checked using resource references, e.g.
+ <code>defined( File['/tmp/myfile'] )</code>. Checking whether a given resource
+ has been declared is, unfortunately, dependent on the parse order of
+ the configuration, and the following code will not work:</p>
+<pre><code> if defined(File['/tmp/foo']) {
+     notify { "This configuration includes the /tmp/foo file.":}
+ }
+ file { "/tmp/foo":
+     ensure =&gt; present,
+ }
+</code></pre>
+<p>However, this order requirement refers to parse order only, and ordering of
+ resources in the configuration graph (e.g. with <code>before</code> or <code>require</code>) does not
+ affect the behavior of <code>defined</code>.</p>
+<p>If the future parser is in effect, you may also search using types:</p>
+<pre><code> defined(Resource['file','/some/file'])
+ defined(File['/some/file'])
+ defined(Class['foo'])
+</code></pre>
+<p>The <code>defined</code> function does not answer if 4.x data types (e.g. <code>Integer</code>) are defined. If
+ given the string &lsquo;integer&rsquo; the result is false, and if given a non CatalogEntry type,
+ an error is raised.</p>
+<p>The rules for asking for undef, empty strings, and the main class are different from 3.x
+ (non future parser) and 4.x (with future parser or in Puppet 4.0.0 and later):</p>
+<pre><code> defined('')     # 3.x =&gt; true, 4.x =&gt; false
+ defined(undef)  # 3.x =&gt; true, 4.x =&gt; error
+ defined('main') # 3.x =&gt; false, 4.x =&gt; true
+</code></pre>
+<p>With the future parser, it is also possible to ask specifically if a name is
+ a resource type (built in or defined), or a class, by giving its type:</p>
+<pre><code> defined(Type[Class['foo']])
+ defined(Type[Resource['foo']])
+</code></pre>
+<p>Which is different from asking:</p>
+<pre><code> defined('foo')
+</code></pre>
+<p>Since the later returns true if &lsquo;foo&rsquo; is either a class, a built-in resource type, or a user defined
+ resource type, and a specific request like <code>Type[Class['foo']]</code> only returns true if <code>'foo'</code> is a class.</p>
+<ul>
+<li>Since 2.7.0</li>
+<li>Since 3.6.0 variable reference and future parser types</li>
+<li>
+<p>Since 3.8.1 type specific requests with future parser</p>
+</li>
+<li>
+<p><em>Type</em>: rvalue</p>
+</li>
+</ul>
+<h2 id="digest">digest<a class="headerlink" href="#digest" title="Permanent link">&para;</a></h2>
+<p>Returns a hash value from a provided string using the digest_algorithm setting from the Puppet config file.</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="each">each<a class="headerlink" href="#each" title="Permanent link">&para;</a></h2>
+<p>Applies a parameterized block to each element in a sequence of selected entries from the first
+argument and returns the first argument.</p>
+<p>This function takes two mandatory arguments: the first should be an Array or a Hash or something that is
+of enumerable type (integer, Integer range, or String), and the second
+a parameterized block as produced by the puppet syntax:</p>
+<pre><code>  $a.each |$x| { ... }
+  each($a) |$x| { ... }
+</code></pre>
+<p>When the first argument is an Array (or of enumerable type other than Hash), the parameterized block
+should define one or two block parameters.
+For each application of the block, the next element from the array is selected, and it is passed to
+the block if the block has one parameter. If the block has two parameters, the first is the elements
+index, and the second the value. The index starts from 0.</p>
+<pre><code>  $a.each |$index, $value| { ... }
+  each($a) |$index, $value| { ... }
+</code></pre>
+<p>When the first argument is a Hash, the parameterized block should define one or two parameters.
+When one parameter is defined, the iteration is performed with each entry as an array of <code>[key, value]</code>,
+and when two parameters are defined the iteration is performed with key and value.</p>
+<pre><code>  $a.each |$entry|       { ..."key ${$entry[0]}, value ${$entry[1]}" }
+  $a.each |$key, $value| { ..."key ${key}, value ${value}" }
+</code></pre>
+<p>Example using each:</p>
+<pre><code>  [1,2,3].each |$val| { ... }                       # 1, 2, 3
+  [5,6,7].each |$index, $val| { ... }               # (0, 5), (1, 6), (2, 7)
+  {a=&gt;1, b=&gt;2, c=&gt;3}].each |$val| { ... }           # ['a', 1], ['b', 2], ['c', 3]
+  {a=&gt;1, b=&gt;2, c=&gt;3}.each |$key, $val| { ... }      # ('a', 1), ('b', 2), ('c', 3)
+  Integer[ 10, 20 ].each |$index, $value| { ... }   # (0, 10), (1, 11) ...
+  "hello".each |$char| { ... }                      # 'h', 'e', 'l', 'l', 'o'
+  3.each |$number| { ... }                          # 0, 1, 2
+</code></pre>
+<ul>
+<li>since 3.2 for Array and Hash</li>
+<li>since 3.5 for other enumerables</li>
+<li>
+<p>note requires <code>parser = future</code></p>
+</li>
+<li>
+<p><em>Type</em>: rvalue</p>
+</li>
+</ul>
+<h2 id="emerg">emerg<a class="headerlink" href="#emerg" title="Permanent link">&para;</a></h2>
+<p>Log a message on the server at level emerg.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="epp">epp<a class="headerlink" href="#epp" title="Permanent link">&para;</a></h2>
+<p>Evaluates an Embedded Puppet Template (EPP) file and returns the rendered text result as a String.</p>
+<p>The first argument to this function should be a <code>&lt;MODULE NAME&gt;/&lt;TEMPLATE FILE&gt;</code>
+reference, which will load <code>&lt;TEMPLATE FILE&gt;</code> from a module&rsquo;s <code>templates</code>
+directory. (For example, the reference <code>apache/vhost.conf.epp</code> will load the
+file <code>&lt;MODULES DIRECTORY&gt;/apache/templates/vhost.conf.epp</code>.)</p>
+<p>The second argument is optional; if present, it should be a hash containing parameters for the
+template. (See below.)</p>
+<p>EPP supports the following tags:</p>
+<ul>
+<li><code>&lt;%= puppet expression %&gt;</code> - This tag renders the value of the expression it contains.</li>
+<li><code>&lt;% puppet expression(s) %&gt;</code> - This tag will execute the expression(s) it contains, but renders nothing.</li>
+<li><code>&lt;%# comment %&gt;</code> - The tag and its content renders nothing.</li>
+<li><code>&lt;%%</code> or <code>%%&gt;</code> - Renders a literal <code>&lt;%</code> or <code>%&gt;</code> respectively.</li>
+<li><code>&lt;%-</code> - Same as <code>&lt;%</code> but suppresses any leading whitespace.</li>
+<li><code>-%&gt;</code> - Same as <code>%&gt;</code> but suppresses any trailing whitespace on the same line (including line break).</li>
+<li><code>&lt;%- |parameters| -%&gt;</code> - When placed as the first tag declares the template&rsquo;s parameters.</li>
+</ul>
+<p>File based EPP supports the following visibilities of variables in scope:</p>
+<ul>
+<li>Global scope (i.e. top + node scopes) - global scope is always visible</li>
+<li>Global + all given arguments - if the EPP template does not declare parameters, and arguments are given</li>
+<li>Global + declared parameters - if the EPP declares parameters, given argument names must match</li>
+</ul>
+<p>EPP supports parameters by placing an optional parameter list as the very first element in the EPP. As an example,
+<code>&lt;%- |$x, $y, $z = 'unicorn'| -%&gt;</code> when placed first in the EPP text declares that the parameters <code>x</code> and <code>y</code> must be
+given as template arguments when calling <code>inline_epp</code>, and that <code>z</code> if not given as a template argument
+defaults to <code>'unicorn'</code>. Template parameters are available as variables, e.g.arguments <code>$x</code>, <code>$y</code> and <code>$z</code> in the example.
+Note that <code>&lt;%-</code> must be used or any leading whitespace will be interpreted as text</p>
+<p>Arguments are passed to the template by calling <code>epp</code> with a Hash as the last argument, where parameters
+are bound to values, e.g. <code>epp('...', {'x'=&gt;10, 'y'=&gt;20})</code>. Excess arguments may be given
+(i.e. undeclared parameters) only if the EPP templates does not declare any parameters at all.
+Template parameters shadow variables in outer scopes. File based epp does never have access to variables in the
+scope where the <code>epp</code> function is called from.</p>
+<ul>
+<li>See function inline_epp for examples of EPP</li>
+<li>Since 3.5</li>
+<li>
+<p>Requires Future Parser</p>
+</li>
+<li>
+<p><em>Type</em>: rvalue</p>
+</li>
+</ul>
+<h2 id="err">err<a class="headerlink" href="#err" title="Permanent link">&para;</a></h2>
+<p>Log a message on the server at level err.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="extlookup">extlookup<a class="headerlink" href="#extlookup" title="Permanent link">&para;</a></h2>
+<p>This is a parser function to read data from external files, this version
+uses CSV files but the concept can easily be adjust for databases, yaml
+or any other queryable data source.</p>
+<p>The object of this is to make it obvious when it&rsquo;s being used, rather than
+magically loading data in when a module is loaded I prefer to look at the code
+and see statements like:</p>
+<pre><code>$snmp_contact = extlookup("snmp_contact")
+</code></pre>
+<p>The above snippet will load the snmp_contact value from CSV files, this in its
+own is useful but a common construct in puppet manifests is something like this:</p>
+<pre><code>case $domain {
+  "myclient.com": { $snmp_contact = "John Doe &lt;john@myclient.com&gt;" }
+  default:        { $snmp_contact = "My Support &lt;support@my.com&gt;" }
+}
+</code></pre>
+<p>Over time there will be a lot of this kind of thing spread all over your manifests
+and adding an additional client involves grepping through manifests to find all the
+places where you have constructs like this.</p>
+<p>This is a data problem and shouldn&rsquo;t be handled in code, and using this function you
+can do just that.</p>
+<p>First you configure it in site.pp:</p>
+<pre><code>$extlookup_datadir = "/etc/puppet/manifests/extdata"
+$extlookup_precedence = ["%{fqdn}", "domain_%{domain}", "common"]
+</code></pre>
+<p>The array tells the code how to resolve values, first it will try to find it in
+web1.myclient.com.csv then in domain_myclient.com.csv and finally in common.csv</p>
+<p>Now create the following data files in /etc/puppet/manifests/extdata:</p>
+<pre><code>domain_myclient.com.csv:
+  snmp_contact,John Doe &lt;john@myclient.com&gt;
+  root_contact,support@%{domain}
+  client_trusted_ips,192.168.1.130,192.168.10.0/24
+
+common.csv:
+  snmp_contact,My Support &lt;support@my.com&gt;
+  root_contact,support@my.com
+</code></pre>
+<p>Now you can replace the case statement with the simple single line to achieve
+the exact same outcome:</p>
+<pre><code>$snmp_contact = extlookup("snmp_contact")
+</code></pre>
+<p>The above code shows some other features, you can use any fact or variable that
+is in scope by simply using %{varname} in your data files, you can return arrays
+by just having multiple values in the csv after the initial variable name.</p>
+<p>In the event that a variable is nowhere to be found a critical error will be raised
+that will prevent your manifest from compiling, this is to avoid accidentally putting
+in empty values etc.  You can however specify a default value:</p>
+<pre><code>$ntp_servers = extlookup("ntp_servers", "1.${country}.pool.ntp.org")
+</code></pre>
+<p>In this case it will default to &ldquo;1.${country}.pool.ntp.org&rdquo; if nothing is defined in
+any data file.</p>
+<p>You can also specify an additional data file to search first before any others at use
+time, for example:</p>
+<pre><code>$version = extlookup("rsyslog_version", "present", "packages")
+package{"rsyslog": ensure =&gt; $version }
+</code></pre>
+<p>This will look for a version configured in packages.csv and then in the rest as configured
+by $extlookup_precedence if it&rsquo;s not found anywhere it will default to <code>present</code>, this kind
+of use case makes puppet a lot nicer for managing large amounts of packages since you do not
+need to edit a load of manifests to do simple things like adjust a desired version number.</p>
+<p>Precedence values can have variables embedded in them in the form %{fqdn}, you could for example do:</p>
+<pre><code>$extlookup_precedence = ["hosts/%{fqdn}", "common"]
+</code></pre>
+<p>This will result in /path/to/extdata/hosts/your.box.com.csv being searched.</p>
+<p>This is for back compatibility to interpolate variables with %. % interpolation is a workaround for a problem that has been fixed: Puppet variable interpolation at top scope used to only happen on each run.</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="fail">fail<a class="headerlink" href="#fail" title="Permanent link">&para;</a></h2>
+<p>Fail with a parse error.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="file">file<a class="headerlink" href="#file" title="Permanent link">&para;</a></h2>
+<p>Loads a file from a module and returns its contents as a string.</p>
+<p>The argument to this function should be a <code>&lt;MODULE NAME&gt;/&lt;FILE&gt;</code>
+reference, which will load <code>&lt;FILE&gt;</code> from a module&rsquo;s <code>files</code>
+directory. (For example, the reference <code>mysql/mysqltuner.pl</code> will load the
+file <code>&lt;MODULES DIRECTORY&gt;/mysql/files/mysqltuner.pl</code>.)</p>
+<p>This function can also accept:</p>
+<ul>
+<li>An absolute path, which can load a file from anywhere on disk.</li>
+<li>
+<p>Multiple arguments, which will return the contents of the <strong>first</strong> file
+found, skipping any files that don&rsquo;t exist.</p>
+</li>
+<li>
+<p><em>Type</em>: rvalue</p>
+</li>
+</ul>
+<h2 id="filter">filter<a class="headerlink" href="#filter" title="Permanent link">&para;</a></h2>
+<p>Applies a parameterized block to each element in a sequence of entries from the first
+ argument and returns an array or hash (same type as left operand for array/hash, and array for
+ other enumerable types) with the entries for which the block evaluates to <code>true</code>.</p>
+<p>This function takes two mandatory arguments: the first should be an Array, a Hash, or an
+ Enumerable object (integer, Integer range, or String),
+ and the second a parameterized block as produced by the puppet syntax:</p>
+<pre><code>   $a.filter |$x| { ... }
+   filter($a) |$x| { ... }
+</code></pre>
+<p>When the first argument is something other than a Hash, the block is called with each entry in turn.
+ When the first argument is a Hash the entry is an array with <code>[key, value]</code>.</p>
+<p>Example Using filter with one parameter</p>
+<pre><code>   # selects all that end with berry
+   $a = ["raspberry", "blueberry", "orange"]
+   $a.filter |$x| { $x =~ /berry$/ }          # rasberry, blueberry
+</code></pre>
+<p>If the block defines two parameters, they will be set to <code>index, value</code> (with index starting at 0) for all
+ enumerables except Hash, and to <code>key, value</code> for a Hash.</p>
+<p>Example Using filter with two parameters</p>
+<pre><code> # selects all that end with 'berry' at an even numbered index
+ $a = ["raspberry", "blueberry", "orange"]
+ $a.filter |$index, $x| { $index % 2 == 0 and $x =~ /berry$/ } # raspberry
+
+ # selects all that end with 'berry' and value &gt;= 1
+ $a = {"raspberry"=&gt;0, "blueberry"=&gt;1, "orange"=&gt;1}
+ $a.filter |$key, $x| { $x =~ /berry$/ and $x &gt;= 1 } # blueberry
+</code></pre>
+<ul>
+<li>since 3.4 for Array and Hash</li>
+<li>since 3.5 for other enumerables</li>
+<li>
+<p>note requires <code>parser = future</code></p>
+</li>
+<li>
+<p><em>Type</em>: statement</p>
+</li>
+</ul>
+<h2 id="fqdn_rand">fqdn_rand<a class="headerlink" href="#fqdn_rand" title="Permanent link">&para;</a></h2>
+<p>Usage: <code>fqdn_rand(MAX, [SEED])</code>. MAX is required and must be a positive
+integer; SEED is optional and may be any number or string.</p>
+<p>Generates a random whole number greater than or equal to 0 and less than MAX,
+combining the <code>$fqdn</code> fact and the value of SEED for repeatable randomness.
+(That is, each node will get a different random number from this function, but
+a given node&rsquo;s result will be the same every time unless its hostname changes.)</p>
+<p>This function is usually used for spacing out runs of resource-intensive cron
+tasks that run on many nodes, which could cause a thundering herd or degrade
+other services if they all fire at once. Adding a SEED can be useful when you
+have more than one such task and need several unrelated random numbers per
+node. (For example, <code>fqdn_rand(30)</code>, <code>fqdn_rand(30, 'expensive job 1')</code>, and
+<code>fqdn_rand(30, 'expensive job 2')</code> will produce totally different numbers.)</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="generate">generate<a class="headerlink" href="#generate" title="Permanent link">&para;</a></h2>
+<p>Calls an external command on the Puppet master and returns
+the results of the command.  Any arguments are passed to the external command as
+arguments.  If the generator does not exit with return code of 0,
+the generator is considered to have failed and a parse error is
+thrown.  Generators can only have file separators, alphanumerics, dashes,
+and periods in them.  This function will attempt to protect you from
+malicious generator calls (e.g., those with &lsquo;..&rsquo; in them), but it can
+never be entirely safe.  No subshell is used to execute
+generators, so all shell metacharacters are passed directly to
+the generator.</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="hiera">hiera<a class="headerlink" href="#hiera" title="Permanent link">&para;</a></h2>
+<p>Performs a
+standard priority lookup and returns the most specific value for a given key.
+The returned value can be data of any type (strings, arrays, or hashes)</p>
+<p>The function can be called in one of three ways:
+1. Using 1 to 3 arguments where the arguments are:
+   &lsquo;key&rsquo;      [String] Required
+         The key to lookup.
+   &lsquo;default<code>[Any] Optional
+         A value to return when there's no match for</code>key<code>. Optional</code>override` [Any] Optional
+         An argument in the third position, providing a data source
+         to consult for matching values, even if it would not ordinarily be
+         part of the matched hierarchy. If Hiera doesn&rsquo;t find a matching key
+         in the named override data source, it will continue to search through the
+         rest of the hierarchy.</p>
+<ol>
+<li>
+<p>Using a &lsquo;key&rsquo; and an optional &lsquo;override&rsquo; parameter like in #1 but with a block to
+   provide the default value. The block is called with one parameter (the key) and
+   should return the value. This option can only be used with the 3x future parser or
+   from 4.0.0.</p>
+</li>
+<li>
+<p>Like #1 but with all arguments passed in an array.</p>
+</li>
+</ol>
+<p>More thorough examples of <code>hiera</code> are available at:
+<a href="http://docs.puppetlabs.com/hiera/1/puppet.html#hiera-lookup-functions">http://docs.puppetlabs.com/hiera/1/puppet.html#hiera-lookup-functions</a></p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="hiera_array">hiera_array<a class="headerlink" href="#hiera_array" title="Permanent link">&para;</a></h2>
+<p>Returns all
+matches throughout the hierarchy &mdash; not just the first match &mdash; as a flattened array of unique values.
+If any of the matched values are arrays, they&rsquo;re flattened and included in the results.</p>
+<p>The function can be called in one of three ways:
+1. Using 1 to 3 arguments where the arguments are:
+   &lsquo;key&rsquo;      [String] Required
+         The key to lookup.
+   &lsquo;default<code>[Any] Optional
+         A value to return when there's no match for</code>key<code>. Optional</code>override` [Any] Optional
+         An argument in the third position, providing a data source
+         to consult for matching values, even if it would not ordinarily be
+         part of the matched hierarchy. If Hiera doesn&rsquo;t find a matching key
+         in the named override data source, it will continue to search through the
+         rest of the hierarchy.</p>
+<ol>
+<li>
+<p>Using a &lsquo;key&rsquo; and an optional &lsquo;override&rsquo; parameter like in #1 but with a block to
+   provide the default value. The block is called with one parameter (the key) and
+   should return the value. This option can only be used with the 3x future parser or
+   from 4.0.0.</p>
+</li>
+<li>
+<p>Like #1 but with all arguments passed in an array.</p>
+</li>
+</ol>
+<p>If any matched value is a hash, puppet will raise a type mismatch error.</p>
+<p>More thorough examples of <code>hiera</code> are available at:
+<a href="http://docs.puppetlabs.com/hiera/1/puppet.html#hiera-lookup-functions">http://docs.puppetlabs.com/hiera/1/puppet.html#hiera-lookup-functions</a></p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="hiera_hash">hiera_hash<a class="headerlink" href="#hiera_hash" title="Permanent link">&para;</a></h2>
+<p>Returns a merged hash of matches from throughout the hierarchy. In cases where two or
+more hashes share keys, the hierarchy  order determines which key/value pair will be
+used in the returned hash, with the pair in the highest priority data source winning.</p>
+<p>The function can be called in one of three ways:
+1. Using 1 to 3 arguments where the arguments are:
+   &lsquo;key&rsquo;      [String] Required
+         The key to lookup.
+   &lsquo;default<code>[Any] Optional
+         A value to return when there's no match for</code>key<code>. Optional</code>override` [Any] Optional
+         An argument in the third position, providing a data source
+         to consult for matching values, even if it would not ordinarily be
+         part of the matched hierarchy. If Hiera doesn&rsquo;t find a matching key
+         in the named override data source, it will continue to search through the
+         rest of the hierarchy.</p>
+<ol>
+<li>
+<p>Using a &lsquo;key&rsquo; and an optional &lsquo;override&rsquo; parameter like in #1 but with a block to
+   provide the default value. The block is called with one parameter (the key) and
+   should return the value. This option can only be used with the 3x future parser or
+   from 4.0.0.</p>
+</li>
+<li>
+<p>Like #1 but with all arguments passed in an array.</p>
+</li>
+</ol>
+<p><code>hiera_hash</code> expects that all values returned will be hashes. If any of the values
+found in the data sources are strings or arrays, puppet will raise a type mismatch error.</p>
+<p>More thorough examples of <code>hiera_hash</code> are available at:
+<a href="http://docs.puppetlabs.com/hiera/1/puppet.html#hiera-lookup-functions">http://docs.puppetlabs.com/hiera/1/puppet.html#hiera-lookup-functions</a></p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="hiera_include">hiera_include<a class="headerlink" href="#hiera_include" title="Permanent link">&para;</a></h2>
+<p>Assigns classes to a node
+using an array merge lookup that retrieves the value for a user-specified key
+from a Hiera data source.</p>
+<p>To use <code>hiera_include</code>, the following configuration is required:</p>
+<ul>
+<li>A key name to use for classes, e.g. <code>classes</code>.</li>
+<li>A line in the puppet <code>sites.pp</code> file (e.g. <code>/etc/puppet/manifests/sites.pp</code>)
+  reading <code>hiera_include('classes')</code>. Note that this line must be outside any node
+  definition and below any top-scope variables in use for Hiera lookups.</li>
+<li>Class keys in the appropriate data sources. In a data source keyed to a node&rsquo;s role,
+  one might have:<pre><code>  ---
+  classes:
+    - apache
+    - apache::passenger
+</code></pre>
+</li>
+</ul>
+<p>The function can be called in one of three ways:
+1. Using 1 to 3 arguments where the arguments are:
+   &lsquo;key&rsquo;      [String] Required
+         The key to lookup.
+   &lsquo;default<code>[Any] Optional
+         A value to return when there's no match for</code>key<code>. Optional</code>override` [Any] Optional
+         An argument in the third position, providing a data source
+         to consult for matching values, even if it would not ordinarily be
+         part of the matched hierarchy. If Hiera doesn&rsquo;t find a matching key
+         in the named override data source, it will continue to search through the
+         rest of the hierarchy.</p>
+<ol>
+<li>
+<p>Using a &lsquo;key&rsquo; and an optional &lsquo;override&rsquo; parameter like in #1 but with a block to
+   provide the default value. The block is called with one parameter (the key) and
+   should return the array to be used in the subsequent call to include.
+   This option can only be used with the 3x future parser or
+   from 4.0.0.</p>
+</li>
+<li>
+<p>Like #1 but with all arguments passed in an array.</p>
+</li>
+</ol>
+<p>More thorough examples of <code>hiera_include</code> are available at:
+<a href="http://docs.puppetlabs.com/hiera/1/puppet.html#hiera-lookup-functions">http://docs.puppetlabs.com/hiera/1/puppet.html#hiera-lookup-functions</a></p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="include">include<a class="headerlink" href="#include" title="Permanent link">&para;</a></h2>
+<p>Declares one or more classes, causing the resources in them to be
+evaluated and added to the catalog. Accepts a class name, an array of class
+names, or a comma-separated list of class names.</p>
+<p>The <code>include</code> function can be used multiple times on the same class and will
+only declare a given class once. If a class declared with <code>include</code> has any
+parameters, Puppet will automatically look up values for them in Hiera, using
+<code>&lt;class name&gt;::&lt;parameter name&gt;</code> as the lookup key.</p>
+<p>Contrast this behavior with resource-like class declarations
+(<code>class {'name': parameter =&gt; 'value',}</code>), which must be used in only one place
+per class and can directly set parameters. You should avoid using both <code>include</code>
+and resource-like declarations with the same class.</p>
+<p>The <code>include</code> function does not cause classes to be contained in the class
+where they are declared. For that, see the <code>contain</code> function. It also
+does not create a dependency relationship between the declared class and the
+surrounding class; for that, see the <code>require</code> function.</p>
+<p>When the future parser is used, you must use the class&rsquo;s full name;
+relative names are no longer allowed. In addition to names in string form,
+you may also directly use Class and Resource Type values that are produced by
+the future parser&rsquo;s resource and relationship expressions.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="info">info<a class="headerlink" href="#info" title="Permanent link">&para;</a></h2>
+<p>Log a message on the server at level info.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="inline_epp">inline_epp<a class="headerlink" href="#inline_epp" title="Permanent link">&para;</a></h2>
+<p>Evaluates an Embedded Puppet Template (EPP) string and returns the rendered text result as a String.</p>
+<p>EPP support the following tags:</p>
+<ul>
+<li><code>&lt;%= puppet expression %&gt;</code> - This tag renders the value of the expression it contains.</li>
+<li><code>&lt;% puppet expression(s) %&gt;</code> - This tag will execute the expression(s) it contains, but renders nothing.</li>
+<li><code>&lt;%# comment %&gt;</code> - The tag and its content renders nothing.</li>
+<li><code>&lt;%%</code> or <code>%%&gt;</code> - Renders a literal <code>&lt;%</code> or <code>%&gt;</code> respectively.</li>
+<li><code>&lt;%-</code> - Same as <code>&lt;%</code> but suppresses any leading whitespace.</li>
+<li><code>-%&gt;</code> - Same as <code>%&gt;</code> but suppresses any trailing whitespace on the same line (including line break).</li>
+<li><code>&lt;%- |parameters| -%&gt;</code> - When placed as the first tag declares the template&rsquo;s parameters.</li>
+</ul>
+<p>Inline EPP supports the following visibilities of variables in scope which depends on how EPP parameters
+are used - see further below:</p>
+<ul>
+<li>Global scope (i.e. top + node scopes) - global scope is always visible</li>
+<li>Global + Enclosing scope - if the EPP template does not declare parameters, and no arguments are given</li>
+<li>Global + all given arguments - if the EPP template does not declare parameters, and arguments are given</li>
+<li>Global + declared parameters - if the EPP declares parameters, given argument names must match</li>
+</ul>
+<p>EPP supports parameters by placing an optional parameter list as the very first element in the EPP. As an example,
+<code>&lt;%- |$x, $y, $z='unicorn'| -%&gt;</code> when placed first in the EPP text declares that the parameters <code>x</code> and <code>y</code> must be
+given as template arguments when calling <code>inline_epp</code>, and that <code>z</code> if not given as a template argument
+defaults to <code>'unicorn'</code>. Template parameters are available as variables, e.g.arguments <code>$x</code>, <code>$y</code> and <code>$z</code> in the example.
+Note that <code>&lt;%-</code> must be used or any leading whitespace will be interpreted as text</p>
+<p>Arguments are passed to the template by calling <code>inline_epp</code> with a Hash as the last argument, where parameters
+are bound to values, e.g. <code>inline_epp('...', {'x'=&gt;10, 'y'=&gt;20})</code>. Excess arguments may be given
+(i.e. undeclared parameters) only if the EPP templates does not declare any parameters at all.
+Template parameters shadow variables in outer scopes.</p>
+<p>Note: An inline template is best stated using a single-quoted string, or a heredoc since a double-quoted string
+is subject to expression interpolation before the string is parsed as an EPP template. Here are examples
+(using heredoc to define the EPP text):</p>
+<pre><code># produces 'Hello local variable world!'
+$x ='local variable'
+inline_epptemplate(@(END:epp))
+&lt;%- |$x| -%&gt;
+Hello &lt;%= $x %&gt; world!
+END
+
+# produces 'Hello given argument world!'
+$x ='local variable world'
+inline_epptemplate(@(END:epp), { x =&gt;'given argument'})
+&lt;%- |$x| -%&gt;
+Hello &lt;%= $x %&gt; world!
+END
+
+# produces 'Hello given argument world!'
+$x ='local variable world'
+inline_epptemplate(@(END:epp), { x =&gt;'given argument'})
+&lt;%- |$x| -%&gt;
+Hello &lt;%= $x %&gt;!
+END
+
+# results in error, missing value for y
+$x ='local variable world'
+inline_epptemplate(@(END:epp), { x =&gt;'given argument'})
+&lt;%- |$x, $y| -%&gt;
+Hello &lt;%= $x %&gt;!
+END
+
+# Produces 'Hello given argument planet'
+$x ='local variable world'
+inline_epptemplate(@(END:epp), { x =&gt;'given argument'})
+&lt;%- |$x, $y=planet| -%&gt;
+Hello &lt;%= $x %&gt; &lt;%= $y %&gt;!
+END
+</code></pre>
+<ul>
+<li>Since 3.5</li>
+<li>
+<p>Requires Future Parser</p>
+</li>
+<li>
+<p><em>Type</em>: rvalue</p>
+</li>
+</ul>
+<h2 id="inline_template">inline_template<a class="headerlink" href="#inline_template" title="Permanent link">&para;</a></h2>
+<p>Evaluate a template string and return its value.  See
+<a href="http://docs.puppetlabs.com/guides/templating.html">the templating docs</a> for
+more information.  Note that if multiple template strings are specified, their
+output is all concatenated and returned as the output of the function.</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="lookup">lookup<a class="headerlink" href="#lookup" title="Permanent link">&para;</a></h2>
+<p>Looks up data defined using Puppet Bindings and Hiera.
+The function is callable with one to three arguments and optionally with a code block to further process the result.</p>
+<p>The lookup function can be called in one of these ways:</p>
+<pre><code>lookup(name)
+lookup(name, type)
+lookup(name, type, default)
+lookup(options_hash)
+lookup(name, options_hash)
+</code></pre>
+<p>The function may optionally be called with a code block / lambda with the following signatures:</p>
+<pre><code>lookup(...) |$result| { ... }
+lookup(...) |$name, $result| { ... }
+lookup(...) |$name, $result, $default| { ... }
+</code></pre>
+<p>The longer signatures are useful when the block needs to raise an error (it can report the name), or
+if it needs to know if the given default value was selected.</p>
+<p>The code block receives the following three arguments:</p>
+<ul>
+<li>The <code>$name</code> is the last name that was looked up (<em>the</em> name if only one name was looked up)</li>
+<li>The <code>$result</code> is the looked up value (or the default value if not found).</li>
+<li>The <code>$default</code> is the given default value (<code>undef</code> if not given).</li>
+</ul>
+<p>The block, if present, is called with the result from the lookup. The value produced by the block is also what is
+produced by the <code>lookup</code> function.
+When a block is used, it is the users responsibility to call <code>error</code> if the result does not meet additional
+criteria, or if an undef value is not acceptable. If a value is not found, and a default has been
+specified, the default value is given to the block.</p>
+<p>The content of the options hash is:</p>
+<ul>
+<li><code>name</code> - The name or array of names to lookup (first found is returned)</li>
+<li><code>type</code> - The type to assert (a Type or a type specification in string form)</li>
+<li><code>default</code> - The default value if there was no value found (must comply with the data type)</li>
+<li><code>accept_undef</code> - (default <code>false</code>) An <code>undef</code> result is accepted if this options is set to <code>true</code>.</li>
+<li><code>override</code> - a hash with map from names to values that are used instead of the underlying bindings. If the name
+  is found here it wins. Defaults to an empty hash.</li>
+<li><code>extra</code> - a hash with map from names to values that are used as a last resort to obtain a value. Defaults to an
+  empty hash.</li>
+</ul>
+<p>When the call is on the form <code>lookup(name, options_hash)</code>, or <code>lookup(name, type, options_hash)</code>, the given name
+argument wins over the <code>options_hash['name']</code>.</p>
+<p>The search order is <code>override</code> (if given), then <code>binder</code>, then <code>hiera</code> and finally <code>extra</code> (if given). The first to produce
+a value other than undef for a given name wins.</p>
+<p>The type specification is one of:</p>
+<ul>
+<li>A type in the Puppet Type System, e.g.:<ul>
+<li><code>Integer</code>, an integral value with optional range e.g.:</li>
+<li><code>Integer[0, default]</code> - 0 or positive</li>
+<li><code>Integer[default, -1]</code> - negative,</li>
+<li><code>Integer[1,100]</code> - value between 1 and 100 inclusive</li>
+<li><code>String</code>- any string</li>
+<li><code>Float</code> - floating point number (same signature as for Integer for <code>Integer</code> ranges)</li>
+<li><code>Boolean</code> - true of false (strict)</li>
+<li><code>Array</code> - an array (of Data by default), or parameterized as <code>Array[&lt;element_type&gt;]</code>, where
+  <code>&lt;element_type&gt;</code> is the expected type of elements</li>
+<li><code>Hash</code>,  - a hash (of default <code>Literal</code> keys and <code>Data</code> values), or parameterized as
+  <code>Hash[&lt;value_type&gt;]</code>, <code>Hash[&lt;key_type&gt;, &lt;value_type&gt;]</code>, where <code>&lt;key_type&gt;</code>, and
+  <code>&lt;value_type&gt;</code> are the types of the keys and values respectively
+  (key is <code>Literal</code> by default).</li>
+<li><code>Data</code> - abstract type representing any <code>Literal</code>, <code>Array[Data]</code>, or <code>Hash[Literal, Data]</code></li>
+<li><code>Pattern[&lt;p1&gt;, &lt;p2&gt;, ..., &lt;pn&gt;]</code> - an enumeration of valid patterns (one or more) where
+   a pattern is a regular expression string or regular expression,
+   e.g. <code>Pattern['.com$', '.net$']</code>, <code>Pattern[/[a-z]+[0-9]+/]</code></li>
+<li><code>Enum[&lt;s1&gt;, &lt;s2&gt;, ..., &lt;sn&gt;]</code>, - an enumeration of exact string values (one or more)
+   e.g. <code>Enum[blue, red, green]</code>.</li>
+<li><code>Variant[&lt;t1&gt;, &lt;t2&gt;,...&lt;tn&gt;]</code> - matches one of the listed types (at least one must be given)
+  e.g. <code>Variant[Integer[8000,8999], Integer[20000, 99999]]</code> to accept a value in either range</li>
+<li><code>Regexp</code>- a regular expression (i.e. the result is a regular expression, not a string
+   matching a regular expression).</li>
+</ul>
+</li>
+<li>A string containing a type description - one of the types as shown above but in string form.</li>
+</ul>
+<p>If the function is called without specifying a default value, and nothing is bound to the given name
+an error is raised unless the option <code>accept_undef</code> is true. If a block is given it must produce an acceptable
+value (or call <code>error</code>). If the block does not produce an acceptable value an error is
+raised.</p>
+<p>Examples:</p>
+<p>When called with one argument; <strong>the name</strong>, it
+returns the bound value with the given name after having  asserted it has the default datatype <code>Data</code>:</p>
+<pre><code>lookup('the_name')
+</code></pre>
+<p>When called with two arguments; <strong>the name</strong>, and <strong>the expected type</strong>, it
+returns the bound value with the given name after having asserted it has the given data
+type (&lsquo;String&rsquo; in the example):</p>
+<pre><code>lookup('the_name', 'String') # 3.x
+lookup('the_name', String)   # parser future
+</code></pre>
+<p>When called with three arguments, <strong>the name</strong>, the <strong>expected type</strong>, and a <strong>default</strong>, it
+returns the bound value with the given name, or the default after having asserted the value
+has the given data type (<code>String</code> in the example above):</p>
+<pre><code>lookup('the_name', 'String', 'Fred') # 3x
+lookup('the_name', String, 'Fred')   # parser future
+</code></pre>
+<p>Using a lambda to process the looked up result - asserting that it starts with an upper case letter:</p>
+<pre><code># only with parser future
+lookup('the_size', Integer[1,100]) |$result| {
+  if $large_value_allowed and $result &gt; 10
+    { error 'Values larger than 10 are not allowed'}
+  $result
+}
+</code></pre>
+<p>Including the name in the error</p>
+<pre><code># only with parser future
+lookup('the_size', Integer[1,100]) |$name, $result| {
+  if $large_value_allowed and $result &gt; 10
+    { error 'The bound value for '${name}' can not be larger than 10 in this configuration'}
+  $result
+}
+</code></pre>
+<p>When using a block, the value it produces is also asserted against the given type, and it may not be
+<code>undef</code> unless the option <code>'accept_undef'</code> is <code>true</code>.</p>
+<p>All options work as the corresponding (direct) argument. The <code>first_found</code> option and
+<code>accept_undef</code> are however only available as options.</p>
+<p>Using first_found semantics option to return the first name that has a bound value:</p>
+<pre><code>lookup(['apache::port', 'nginx::port'], 'Integer', 80)
+</code></pre>
+<p>If you want to make lookup return undef when no value was found instead of raising an error:</p>
+<pre><code> $are_you_there = lookup('peekaboo', { accept_undef =&gt; true} )
+ $are_you_there = lookup('peekaboo', { accept_undef =&gt; true}) |$result| { $result }
+</code></pre>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="map">map<a class="headerlink" href="#map" title="Permanent link">&para;</a></h2>
+<p>Applies a parameterized block to each element in a sequence of entries from the first
+argument and returns an array with the result of each invocation of the parameterized block.</p>
+<p>This function takes two mandatory arguments: the first should be an Array, Hash, or of Enumerable type
+(integer, Integer range, or String), and the second a parameterized block as produced by the puppet syntax:</p>
+<pre><code>  $a.map |$x| { ... }
+  map($a) |$x| { ... }
+</code></pre>
+<p>When the first argument <code>$a</code> is an Array or of enumerable type, the block is called with each entry in turn.
+When the first argument is a hash the entry is an array with <code>[key, value]</code>.</p>
+<p>Example Using map with two arguments</p>
+<pre><code> # Turns hash into array of values
+ $a.map |$x|{ $x[1] }
+
+ # Turns hash into array of keys
+ $a.map |$x| { $x[0] }
+</code></pre>
+<p>When using a block with 2 parameters, the element&rsquo;s index (starting from 0) for an array, and the key for a hash
+is given to the block&rsquo;s first parameter, and the value is given to the block&rsquo;s second parameter.args.</p>
+<p>Example Using map with two arguments</p>
+<pre><code> # Turns hash into array of values
+ $a.map |$key,$val|{ $val }
+
+ # Turns hash into array of keys
+ $a.map |$key,$val|{ $key }
+</code></pre>
+<ul>
+<li>since 3.4 for Array and Hash</li>
+<li>since 3.5 for other enumerables, and support for blocks with 2 parameters</li>
+<li>
+<p>note requires <code>parser = future</code></p>
+</li>
+<li>
+<p><em>Type</em>: rvalue</p>
+</li>
+</ul>
+<h2 id="match">match<a class="headerlink" href="#match" title="Permanent link">&para;</a></h2>
+<p>Returns the match result of matching a String or Array[String] with one of:</p>
+<ul>
+<li>Regexp</li>
+<li>String - transformed to a Regexp</li>
+<li>Pattern type</li>
+<li>Regexp type</li>
+</ul>
+<p>Returns An Array with the entire match at index 0, and each subsequent submatch at index 1-n.
+If there was no match <code>undef</code> is returned. If the value to match is an Array, a array
+with mapped match results is returned.</p>
+<p>Example matching:</p>
+<p>&ldquo;abc123&rdquo;.match(/([a-z]+)[1-9]+/)    # =&gt; [&ldquo;abc&rdquo;]
+  &ldquo;abc123&rdquo;.match(/([a-z]+)([1-9]+)/)  # =&gt; [&ldquo;abc&rdquo;, &ldquo;123&rdquo;]</p>
+<p>See the documentation for &ldquo;The Puppet Type System&rdquo; for more information about types.</p>
+<ul>
+<li>since 3.7.0</li>
+<li>
+<p>note requires future parser</p>
+</li>
+<li>
+<p><em>Type</em>: statement</p>
+</li>
+</ul>
+<h2 id="md5">md5<a class="headerlink" href="#md5" title="Permanent link">&para;</a></h2>
+<p>Returns a MD5 hash value from a provided string.</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="notice">notice<a class="headerlink" href="#notice" title="Permanent link">&para;</a></h2>
+<p>Log a message on the server at level notice.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="realize">realize<a class="headerlink" href="#realize" title="Permanent link">&para;</a></h2>
+<p>Make a virtual object real.  This is useful
+when you want to know the name of the virtual object and don&rsquo;t want to
+bother with a full collection.  It is slightly faster than a collection,
+and, of course, is a bit shorter.  You must pass the object using a
+reference; e.g.: <code>realize User[luke]</code>.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="reduce">reduce<a class="headerlink" href="#reduce" title="Permanent link">&para;</a></h2>
+<p>Applies a parameterized block to each element in a sequence of entries from the first
+argument (<em>the enumerable</em>) and returns the last result of the invocation of the parameterized block.</p>
+<p>This function takes two mandatory arguments: the first should be an Array, Hash, or something of
+enumerable type, and the last a parameterized block as produced by the puppet syntax:</p>
+<pre><code>  $a.reduce |$memo, $x| { ... }
+  reduce($a) |$memo, $x| { ... }
+</code></pre>
+<p>When the first argument is an Array or someting of an enumerable type, the block is called with each entry in turn.
+When the first argument is a hash each entry is converted to an array with <code>[key, value]</code> before being
+fed to the block. An optional &lsquo;start memo&rsquo; value may be supplied as an argument between the array/hash
+and mandatory block.</p>
+<pre><code>  $a.reduce(start) |$memo, $x| { ... }
+  reduce($a, start) |$memo, $x| { ... }
+</code></pre>
+<p>If no &lsquo;start memo&rsquo; is given, the first invocation of the parameterized block will be given the first and second
+elements of the enumeration, and if the enumerable has fewer than 2 elements, the first
+element is produced as the result of the reduction without invocation of the block.</p>
+<p>On each subsequent invocation, the produced value of the invoked parameterized block is given as the memo in the
+next invocation.</p>
+<p>Example Using reduce</p>
+<pre><code>  # Reduce an array
+  $a = [1,2,3]
+  $a.reduce |$memo, $entry| { $memo + $entry }
+  #=&gt; 6
+
+  # Reduce hash values
+  $a = {a =&gt; 1, b =&gt; 2, c =&gt; 3}
+  $a.reduce |$memo, $entry| { [sum, $memo[1]+$entry[1]] }
+  #=&gt; [sum, 6]
+
+  # reverse a string
+  "abc".reduce |$memo, $char| { "$char$memo" }
+  #=&gt;"cbe"
+</code></pre>
+<p>It is possible to provide a starting &lsquo;memo&rsquo; as an argument.</p>
+<p>Example Using reduce with given start &lsquo;memo&rsquo;</p>
+<pre><code>  # Reduce an array
+  $a = [1,2,3]
+  $a.reduce(4) |$memo, $entry| { $memo + $entry }
+  #=&gt; 10
+
+  # Reduce hash values
+  $a = {a =&gt; 1, b =&gt; 2, c =&gt; 3}
+  $a.reduce([na, 4]) |$memo, $entry| { [sum, $memo[1]+$entry[1]] }
+  #=&gt; [sum, 10]
+</code></pre>
+<p>Example Using reduce with an Integer range</p>
+<pre><code>  Integer[1,4].reduce |$memo, $x| { $memo + $x }
+  #=&gt; 10
+</code></pre>
+<ul>
+<li>since 3.2 for Array and Hash</li>
+<li>since 3.5 for additional enumerable types</li>
+<li>
+<p>note requires <code>parser = future</code>.</p>
+</li>
+<li>
+<p><em>Type</em>: rvalue</p>
+</li>
+</ul>
+<h2 id="regsubst">regsubst<a class="headerlink" href="#regsubst" title="Permanent link">&para;</a></h2>
+<p>Perform regexp replacement on a string or array of strings.</p>
+<ul>
+<li>
+<p><em>Parameters</em> (in order):</p>
+<ul>
+<li><em>target</em>  The string or array of strings to operate on.  If an array, the replacement will be performed on each of the elements in the array, and the return value will be an array.</li>
+<li><em>regexp</em>  The regular expression matching the target string.  If you want it anchored at the start and or end of the string, you must do that with ^ and $ yourself.</li>
+<li><em>replacement</em>  Replacement string. Can contain backreferences to what was matched using \0 (whole match), \1 (first set of parentheses), and so on.</li>
+<li><em>flags</em>  Optional. String of single letter flags for how the regexp is interpreted:<ul>
+<li><em>E</em>         Extended regexps</li>
+<li><em>I</em>         Ignore case in regexps</li>
+<li><em>M</em>         Multiline regexps</li>
+<li><em>G</em>         Global replacement; all occurrences of the regexp in each target string will be replaced.  Without this, only the first occurrence will be replaced.</li>
+</ul>
+</li>
+<li><em>encoding</em>  Optional.  How to handle multibyte characters.  A single-character string with the following values:<ul>
+<li><em>N</em>         None</li>
+<li><em>E</em>         EUC</li>
+<li><em>S</em>         SJIS</li>
+<li><em>U</em>         UTF-8</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><em>Examples</em></p>
+</li>
+</ul>
+<p>Get the third octet from the node&rsquo;s IP address:</p>
+<pre><code>$i3 = regsubst($ipaddress,'^(\d+)\.(\d+)\.(\d+)\.(\d+)$','\3')
+</code></pre>
+<p>Put angle brackets around each octet in the node&rsquo;s IP address:</p>
+<pre><code>$x = regsubst($ipaddress, '([0-9]+)', '&lt;\1&gt;', 'G')
+</code></pre>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="require">require<a class="headerlink" href="#require" title="Permanent link">&para;</a></h2>
+<p>Evaluate one or more classes,  adding the required class as a dependency.</p>
+<p>The relationship metaparameters work well for specifying relationships
+between individual resources, but they can be clumsy for specifying
+relationships between classes.  This function is a superset of the
+&lsquo;include&rsquo; function, adding a class relationship so that the requiring
+class depends on the required class.</p>
+<p>Warning: using require in place of include can lead to unwanted dependency cycles.</p>
+<p>For instance the following manifest, with &lsquo;require&rsquo; instead of &lsquo;include&rsquo; would produce a nasty dependence cycle, because notify imposes a before between File[/foo] and Service[foo]:</p>
+<pre><code>class myservice {
+  service { foo: ensure =&gt; running }
+}
+
+class otherstuff {
+  include myservice
+  file { '/foo': notify =&gt; Service[foo] }
+}
+</code></pre>
+<p>Note that this function only works with clients 0.25 and later, and it will
+fail if used with earlier clients.</p>
+<p>When the future parser is used, you must use the class&rsquo;s full name;
+relative names are no longer allowed. In addition to names in string form,
+you may also directly use Class and Resource Type values that are produced by
+the future parser&rsquo;s resource and relationship expressions.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="scanf">scanf<a class="headerlink" href="#scanf" title="Permanent link">&para;</a></h2>
+<p>Scans a string and returns an array of one or more converted values as directed by a given format string.args
+See the documenation of Ruby&rsquo;s String::scanf method for details about the supported formats (which
+are similar but not identical to the formats used in Puppet&rsquo;s <code>sprintf</code> function.</p>
+<p>This function takes two mandatory arguments: the first is the String to
+convert, and the second the format String. The result of the scan is an Array,
+with each sucessfully scanned and transformed value.args The scanning stops if
+a scan is unsuccesful and the scanned result up to that point is returned. If
+there was no succesful scan at all, the result is an empty Array.</p>
+<pre><code>  scanf("42", "%i")[0] == 42
+</code></pre>
+<p>When used with the future parser, an optional parameterized block may be given.
+The block is called with the result that is produced by scanf if no block is
+present, the result of the block is then returned by the function.</p>
+<p>The optional code block is typically used to assert that the scan was
+succesful, and either produce the same input, or perform unwrapping of
+the result:</p>
+<pre><code>  "42".scanf("%i")
+  "42".scanf("%i") |$x| {
+    unless $x[0] =~ Integer {
+      fail "Expected a well formed integer value, got '$x[0]'"
+    }
+    $x[0]
+  }
+</code></pre>
+<ul>
+<li>since 3.7.4 with <code>parser = future</code></li>
+<li>
+<p>since 3.7.5 with classic parser</p>
+</li>
+<li>
+<p><em>Type</em>: rvalue</p>
+</li>
+</ul>
+<h2 id="search">search<a class="headerlink" href="#search" title="Permanent link">&para;</a></h2>
+<p>Add another namespace for this class to search.
+This allows you to create classes with sets of definitions and add
+those classes to another class&rsquo;s search path.</p>
+<p>Deprecated in Puppet 3.7.0, to be removed in Puppet 4.0.0.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="sha1">sha1<a class="headerlink" href="#sha1" title="Permanent link">&para;</a></h2>
+<p>Returns a SHA1 hash value from a provided string.</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="shellquote">shellquote<a class="headerlink" href="#shellquote" title="Permanent link">&para;</a></h2>
+<p>Quote and concatenate arguments for use in Bourne shell.</p>
+<p>Each argument is quoted separately, and then all are concatenated
+with spaces.  If an argument is an array, the elements of that
+array is interpolated within the rest of the arguments; this makes
+it possible to have an array of arguments and pass that array to
+shellquote instead of having to specify each argument
+individually in the call.</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="slice">slice<a class="headerlink" href="#slice" title="Permanent link">&para;</a></h2>
+<p>Applies a parameterized block to each <em>slice</em> of elements in a sequence of selected entries from the first
+argument and returns the first argument, or if no block is given returns a new array with a concatenation of
+the slices.</p>
+<p>This function takes two mandatory arguments: the first, <code>$a</code>, should be an Array, Hash, or something of
+enumerable type (integer, Integer range, or String), and the second, <code>$n</code>, the number of elements to include
+in each slice. The optional third argument should be a a parameterized block as produced by the puppet syntax:</p>
+<pre><code>$a.slice($n) |$x| { ... }
+slice($a) |$x| { ... }
+</code></pre>
+<p>The parameterized block should have either one parameter (receiving an array with the slice), or the same number
+of parameters as specified by the slice size (each parameter receiving its part of the slice).
+In case there are fewer remaining elements than the slice size for the last slice it will contain the remaining
+elements. When the block has multiple parameters, excess parameters are set to undef for an array or
+enumerable type, and to empty arrays for a Hash.</p>
+<pre><code>$a.slice(2) |$first, $second| { ... }
+</code></pre>
+<p>When the first argument is a Hash, each <code>key,value</code> entry is counted as one, e.g, a slice size of 2 will produce
+an array of two arrays with key, and value.</p>
+<p>Example Using slice with Hash</p>
+<pre><code>$a.slice(2) |$entry|          { notice "first ${$entry[0]}, second ${$entry[1]}" }
+$a.slice(2) |$first, $second| { notice "first ${first}, second ${second}" }
+</code></pre>
+<p>When called without a block, the function produces a concatenated result of the slices.</p>
+<p>Example Using slice without a block</p>
+<pre><code>slice([1,2,3,4,5,6], 2) # produces [[1,2], [3,4], [5,6]]
+slice(Integer[1,6], 2)  # produces [[1,2], [3,4], [5,6]]
+slice(4,2)              # produces [[0,1], [2,3]]
+slice('hello',2)        # produces [[h, e], [l, l], [o]]
+</code></pre>
+<ul>
+<li>since 3.2 for Array and Hash</li>
+<li>since 3.5 for additional enumerable types</li>
+<li>
+<p>note requires <code>parser = future</code>.</p>
+</li>
+<li>
+<p><em>Type</em>: rvalue</p>
+</li>
+</ul>
+<h2 id="split">split<a class="headerlink" href="#split" title="Permanent link">&para;</a></h2>
+<p>Split a string variable into an array using the specified split regexp.</p>
+<p><em>Example:</em></p>
+<pre><code>$string     = 'v1.v2:v3.v4'
+$array_var1 = split($string, ':')
+$array_var2 = split($string, '[.]')
+$array_var3 = split($string, '[.:]')
+</code></pre>
+<p><code>$array_var1</code> now holds the result <code>['v1.v2', 'v3.v4']</code>,
+while <code>$array_var2</code> holds <code>['v1', 'v2:v3', 'v4']</code>, and
+<code>$array_var3</code> holds <code>['v1', 'v2', 'v3', 'v4']</code>.</p>
+<p>Note that in the second example, we split on a literal string that contains
+a regexp meta-character (.), which must be escaped.  A simple
+way to do that for a single character is to enclose it in square
+brackets; a backslash will also escape a single character.</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="sprintf">sprintf<a class="headerlink" href="#sprintf" title="Permanent link">&para;</a></h2>
+<p>Perform printf-style formatting of text.</p>
+<p>The first parameter is format string describing how the rest of the parameters should be formatted.  See the documentation for the <code>Kernel::sprintf</code> function in Ruby for all the details.</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="tag">tag<a class="headerlink" href="#tag" title="Permanent link">&para;</a></h2>
+<p>Add the specified tags to the containing class
+or definition.  All contained objects will then acquire that tag, also.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="tagged">tagged<a class="headerlink" href="#tagged" title="Permanent link">&para;</a></h2>
+<p>A boolean function that
+tells you whether the current container is tagged with the specified tags.
+The tags are ANDed, so that all of the specified tags must be included for
+the function to return true.</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="template">template<a class="headerlink" href="#template" title="Permanent link">&para;</a></h2>
+<p>Loads an ERB template from a module, evaluates it, and returns the resulting
+value as a string.</p>
+<p>The argument to this function should be a <code>&lt;MODULE NAME&gt;/&lt;TEMPLATE FILE&gt;</code>
+reference, which will load <code>&lt;TEMPLATE FILE&gt;</code> from a module&rsquo;s <code>templates</code>
+directory. (For example, the reference <code>apache/vhost.conf.erb</code> will load the
+file <code>&lt;MODULES DIRECTORY&gt;/apache/templates/vhost.conf.erb</code>.)</p>
+<p>This function can also accept:</p>
+<ul>
+<li>An absolute path, which can load a template file from anywhere on disk.</li>
+<li>
+<p>Multiple arguments, which will evaluate all of the specified templates and
+return their outputs concatenated into a single string.</p>
+</li>
+<li>
+<p><em>Type</em>: rvalue</p>
+</li>
+</ul>
+<h2 id="versioncmp">versioncmp<a class="headerlink" href="#versioncmp" title="Permanent link">&para;</a></h2>
+<p>Compares two version numbers.</p>
+<p>Prototype:</p>
+<pre><code>$result = versioncmp(a, b)
+</code></pre>
+<p>Where a and b are arbitrary version strings.</p>
+<p>This function returns:</p>
+<ul>
+<li><code>1</code> if version a is greater than version b</li>
+<li><code>0</code> if the versions are equal</li>
+<li><code>-1</code> if version a is less than version b</li>
+</ul>
+<p>Example:</p>
+<pre><code>if versioncmp('2.6-1', '2.4.5') &gt; 0 {
+    notice('2.6-1 is &gt; than 2.4.5')
+}
+</code></pre>
+<p>This function uses the same version comparison algorithm used by Puppet&rsquo;s
+<code>package</code> type.</p>
+<ul>
+<li><em>Type</em>: rvalue</li>
+</ul>
+<h2 id="warning">warning<a class="headerlink" href="#warning" title="Permanent link">&para;</a></h2>
+<p>Log a message on the server at level warning.</p>
+<ul>
+<li><em>Type</em>: statement</li>
+</ul>
+<h2 id="with">with<a class="headerlink" href="#with" title="Permanent link">&para;</a></h2>
+<p>Call a lambda code block with the given arguments. Since the parameters of the lambda
+are local to the lambda&rsquo;s scope, this can be used to create private sections
+of logic in a class so that the variables are not visible outside of the
+class.</p>
+<p>Example:</p>
+<pre><code> # notices the array [1, 2, 'foo']
+ with(1, 2, 'foo') |$x, $y, $z| { notice [$x, $y, $z] }
+</code></pre>
+<ul>
+<li>since 3.7.0</li>
+<li>
+<p>note requires future parser</p>
+</li>
+<li>
+<p><em>Type</em>: rvalue</p>
+</li>
+</ul>
+<hr />
+<p><em>This page autogenerated on 2016-01-15 16:31:43 +0100</em></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": ".", "features": [], "search": "assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>
